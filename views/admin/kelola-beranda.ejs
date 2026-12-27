@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #102a43;
+            --navy-light: #183f60;
+            --blue: #2563eb;
+            --background: #f4f7fb;
+            --text: #243b53;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            font-family: Arial, sans-serif;
+            color: var(--text);
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: var(--navy);
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 18px;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 28px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: white;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .brand h6 {
+            font-size: 13px;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .menu-label {
+            color: #9fb3c8;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin: 20px 10px 10px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 9px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--navy-light);
+            color: white;
+        }
+
+        .sidebar a.active {
+            border-left: 3px solid #60a5fa;
+        }
+
+        .logout-link {
+            margin-top: 35px;
+            color: #fecaca !important;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 28px 35px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 17px 24px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 15px rgba(16,42,67,.04);
+            margin-bottom: 28px;
+        }
+
+        .topbar h5 {
+            margin: 0;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .page-heading h4 {
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .page-heading p {
+            color: #829ab1;
+            font-size: 14px;
+        }
+
+        .editor-card {
+            background: white;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 5px 20px rgba(16,42,67,.045);
+            margin-bottom: 24px;
+        }
+
+        .editor-title {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .editor-description {
+            color: #829ab1;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            color: #334e68;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            border: 1px solid #d9e2ec;
+            border-radius: 9px;
+            padding: 11px 13px;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.09);
+        }
+
+        textarea.form-control {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 25px;
+        }
+
+        .section-nav a {
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #486581;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .section-nav a:hover {
+            background: #eff6ff;
+            color: #2563eb;
+            border-color: #bfdbfe;
+        }
+
+        .btn-save {
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 22px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn-save:hover {
+            background: #1e4568;
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            color: #829ab1;
+            font-size: 12px;
+            padding: 20px 0 5px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .brand {
+                padding-bottom: 15px;
+                margin-bottom: 12px;
+            }
+
+            .sidebar a {
+                display: inline-flex;
+                margin: 3px;
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .menu-label { display: none; }
+
+            .logout-link { margin-top: 0; }
+
+            .main-content {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .topbar { padding: 14px; }
+
+            .editor-card { padding: 19px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <div>
+            <h6>SMA PUSAKA ABADI</h6>
+            <small class="text-white-50">Administrator Panel</small>
+        </div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+
+    <a href="/admin/dashboard">
+        <i class="bi bi-grid-fill"></i>
+        Dashboard
+    </a>
+
+    <a href="/admin/beranda" class="active">
+        <i class="bi bi-house-fill"></i>
+        Kelola Beranda
+    </a>
+
+    <a href="/admin/berita">
+        <i class="bi bi-newspaper"></i>
+        Berita Sekolah
+    </a>
+
+    <a href="/admin/ppdb">
+        <i class="bi bi-person-plus-fill"></i>
+        PPDB
+    </a>
+
+    <div class="menu-label">AKUN</div>
+
+    <a href="/admin/logout" class="logout-link">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+    </a>
+</aside>
+
+<main class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h5>Kelola Halaman Beranda</h5>
+            <small class="text-muted">Pengaturan konten website sekolah</small>
+        </div>
+
+        <div class="admin-profile">
+            <div class="text-end d-none d-sm-block">
+                <strong class="d-block" style="font-size:13px;">
+                    <%= admin.nama %>
+                </strong>
+                <small class="text-muted">Administrator</small>
+            </div>
+
+            <div class="admin-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-heading mb-4">
+        <h4>Pengaturan Konten Beranda</h4>
+        <p>Ubah informasi, gambar, tombol, dan bagian-bagian halaman utama sekolah.</p>
+    </div>
+
+    <div class="section-nav">
+        <a href="#hero">Hero</a>
+        <a href="#trust">Keunggulan</a>
+        <a href="#about">Tentang Sekolah</a>
+        <a href="#programs">Program</a>
+        <a href="#strengths">Kelebihan</a>
+        <a href="#campus">Lingkungan</a>
+        <a href="#admission">PPDB</a>
+        <a href="#footer">Footer</a>
+    </div>
+
+    
+<!-- FORM PENGELOLAAN HERO -->
+<div class="editor-card" id="hero">
+
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="stat-icon icon-blue">
+            <i class="bi bi-window"></i>
+        </div>
+        <div>
+            <h5 class="editor-title mb-1">Bagian Hero</h5>
+            <p class="editor-description mb-0">
+                Atur tampilan utama yang pertama kali dilihat pengunjung.
+            </p>
+        </div>
+    </div>
+
+    <form action="/admin/beranda" method="POST">
+
+        <h6 class="fw-bold mb-3">Konten Utama</h6>
+
+        <div class="mb-3">
+            <label class="form-label">Label Hero</label>
+            <input type="text" class="form-control"
+                   name="hero_label"
+                   value="<%= konten.hero.label %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Judul Utama</label>
+            <input type="text" class="form-control"
+                   name="hero_title"
+                   value="<%= konten.hero.title %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Kata yang Disorot</label>
+            <input type="text" class="form-control"
+                   name="hero_highlight"
+                   value="<%= konten.hero.highlight %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teks Setelah Kata yang Disorot</label>
+            <input type="text" class="form-control"
+                   name="hero_titleEnd"
+                   value="<%= konten.hero.titleEnd %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Deskripsi Hero</label>
+            <textarea class="form-control" name="hero_description"><%= konten.hero.description %></textarea>
+        </div>
+
+        <hr class="my-4">
+
+        <h6 class="fw-bold mb-3">Tombol Pertama</h6>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nama Tombol</label>
+                <input type="text" class="form-control"
+                       name="hero_button1"
+                       value="<%= konten.hero.button1 %>">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Tautan Tombol</label>
+                <input type="text" class="form-control"
+                       name="hero_button1Link"
+                       value="<%= konten.hero.button1Link %>">
+            </div>
+        </div>
+
+        <h6 class="fw-bold mb-3">Tombol Kedua</h6>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nama Tombol</label>
+                <input type="text" class="form-control"
+                       name="hero_button2"
+                       value="<%= konten.hero.button2 %>">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Tautan Tombol</label>
+                <input type="text" class="form-control"
+                       name="hero_button2Link"
+                       value="<%= konten.hero.button2Link %>">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Catatan di Bawah Tombol</label>
+            <input type="text" class="form-control"
+                   name="hero_note"
+                   value="<%= konten.hero.note %>">
+        </div>
+
+        <hr class="my-4">
+
+        <h6 class="fw-bold mb-3">Kartu Samping Hero</h6>
+
+        <div class="mb-3">
+            <label class="form-label">Label Kartu</label>
+            <input type="text" class="form-control"
+                   name="hero_sideLabel"
+                   value="<%= konten.hero.sideLabel %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Judul Kartu</label>
+            <input type="text" class="form-control"
+                   name="hero_sideTitle"
+                   value="<%= konten.hero.sideTitle %>">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Deskripsi Kartu</label>
+            <textarea class="form-control" name="hero_sideDescription"><%= konten.hero.sideDescription %></textarea>
+        </div>
+
+        <div class="text-end mt-4">
+            <button type="submit" class="btn-save">
+                <i class="bi bi-save me-2"></i>
+                Simpan Bagian Hero
+            </button>
+        </div>
+
+    </form>
+</div>
+
+
+<!-- FORM PENGELOLAAN TRUST STRIP -->
+<div class="editor-card" id="trust">
+
+    <h5 class="editor-title">
+        <i class="bi bi-stars me-2"></i>
+        Bagian Keunggulan
+    </h5>
+
+    <p class="editor-description">
+        Atur empat informasi keunggulan yang tampil di bawah bagian Hero.
+    </p>
+
+    <form action="/admin/beranda/trust" method="POST">
+
+        <% konten.trust.forEach((item, index) => { %>
+            <div class="border rounded-3 p-3 mb-3">
+                <h6 class="fw-bold mb-3">
+                    Item Keunggulan <%= index + 1 %>
+                </h6>
+
+                <div class="mb-3">
+                    <label class="form-label">Judul</label>
+                    <input type="text"
+                           class="form-control"
+                           name="trust[<%= index %>][title]"
+                           value="<%= item.title %>">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Deskripsi</label>
+                    <input type="text"
+                           class="form-control"
+                           name="trust[<%= index %>][description]"
+                           value="<%= item.description %>">
+                </div>
+            </div>
+        <% }) %>
+
+        <div class="text-end mt-4">
+            <button type="submit" class="btn-save">
+                <i class="bi bi-save me-2"></i>
+                Simpan Keunggulan
+            </button>
+        </div>
+
+    </form>
+</div>
+
+    <div class="footer">
+        © 2026 SMA Pusaka Abadi Jakarta. Administrator Panel.
+    </div>
+
+</main>
+
+</body>
+</html>

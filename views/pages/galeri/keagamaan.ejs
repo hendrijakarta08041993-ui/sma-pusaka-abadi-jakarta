@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #14263d;
+        }
+
+        /* NAVBAR NAVY GOLD */
+        .navbar {
+            background: linear-gradient(100deg, #061a40, #071629) !important;
+            padding: 15px 0;
+            border-bottom: 2px solid #f5c451;
+            box-shadow: 0 5px 20px rgba(0,0,0,.18);
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            font-weight: 800;
+            letter-spacing: .4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand span {
+            color: #f5c451;
+        }
+
+        .school-logo {
+            width: 34px;
+            height: 34px;
+            max-width: 34px;
+            max-height: 34px;
+            object-fit: contain;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            color: #e8eef7 !important;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 5px;
+            transition: .3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #f5c451 !important;
+        }
+
+        .navbar-toggler {
+            border: 1px solid #f5c451;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(245,196,81,.2);
+        }
+
+        /* HERO KEAGAMAAN */
+        .hero-religi {
+            background:
+                linear-gradient(120deg, rgba(7,22,41,.91), rgba(18,59,101,.75)),
+                url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1800&q=85');
+
+            background-size: cover;
+            background-position: center;
+            padding: 115px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-religi h1 {
+            font-size: 43px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: .5px;
+            text-shadow: 0 4px 15px rgba(0,0,0,.4);
+        }
+
+        .hero-religi h1::after {
+            content: "";
+            display: block;
+            width: 75px;
+            height: 4px;
+            background: #f5c451;
+            border-radius: 5px;
+            margin: 18px auto 0;
+        }
+
+        .hero-religi p {
+            color: #e3ebf5;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: 15px auto 0;
+            text-shadow: 0 2px 8px rgba(0,0,0,.4);
+        }
+
+        /* INTRO KEAGAMAAN */
+        .intro {
+            padding: 75px 20px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, #f5f8fd 0%, #eaf1fa 100%);
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #061a40;
+            margin-bottom: 15px;
+        }
+
+        .intro h2::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 4px;
+            background: #f5c451;
+            border-radius: 5px;
+            margin: 15px auto 0;
+        }
+
+        .intro p {
+            color: #68788c;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: 15px auto 0;
+        }
+
+        /* KUTIPAN KEAGAMAAN */
+        .quote-box {
+            background: linear-gradient(120deg, #061a40, #123b65);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 50px;
+            border: 1px solid rgba(245,196,81,.5);
+            border-top: 4px solid #f5c451;
+            box-shadow: 0 12px 35px rgba(7,22,41,.13);
+        }
+
+        .quote-box h4 {
+            color: #f5c451;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .quote-box p {
+            color: #e3ebf5;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* JUDUL DOKUMENTASI */
+        .gallery-title {
+            color: #061a40;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .gallery-line {
+            width: 65px;
+            height: 4px;
+            background: #f5c451;
+            border-radius: 5px;
+            margin: 15px auto;
+        }
+
+        .gallery-subtitle {
+            color: #68788c;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* KARTU FOTO KEAGAMAAN */
+        .photo-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #e4eaf2;
+            border-bottom: 4px solid #123b65;
+            box-shadow: 0 8px 25px rgba(7,22,41,.07);
+            height: 100%;
+            transition: all .35s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-9px);
+            border-color: #f5c451;
+            border-bottom-color: #f5c451;
+            box-shadow: 0 20px 40px rgba(7,22,41,.16),
+                        0 0 18px rgba(245,196,81,.15);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform .5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* INFORMASI KARTU FOTO */
+        .photo-info {
+            padding: 23px 20px 25px;
+            background: #fff;
+        }
+
+        .photo-info h5 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #061a40;
+            margin-bottom: 12px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .photo-info h5::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #f5c451;
+            border-radius: 5px;
+        }
+
+        .photo-info p {
+            font-size: 14px;
+            color: #68788c;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* TOMBOL KEMBALI */
+        .back-button {
+            display: inline-block;
+            background: linear-gradient(100deg, #061a40, #123b65);
+            color: #fff;
+            padding: 13px 28px;
+            border: 1px solid #f5c451;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 6px 18px rgba(7,22,41,.15);
+            transition: all .3s ease;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(100deg, #f5c451, #e5ad32);
+            color: #061a40;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(7,22,41,.2);
+        }
+
+        /* MODAL FOTO */
+        #fotoModal .modal-content {
+            border: 1px solid #f5c451;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        #fotoBesar {
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        /* FOOTER NAVY GOLD */
+        .footer {
+            background: linear-gradient(110deg, #061a40, #071629);
+            color: #dce8f5;
+            text-align: center;
+            padding: 35px 20px;
+            font-size: 13px;
+            margin-top: 70px;
+            border-top: 4px solid #f5c451;
+            letter-spacing: .3px;
+        }
+
+        /* RESPONSIVE MOBILE */
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 13px;
+            }
+
+            .school-logo {
+                width: 30px;
+                height: 30px;
+            }
+
+            .hero-religi {
+                padding: 75px 15px;
+            }
+
+            .hero-religi h1 {
+                font-size: 28px;
+            }
+
+            .hero-religi p {
+                font-size: 14px;
+            }
+
+            .intro {
+                padding: 50px 15px 30px;
+            }
+
+            .intro h2 {
+                font-size: 23px;
+            }
+
+            .intro p {
+                font-size: 14px;
+            }
+
+            .quote-box {
+                padding: 28px 20px;
+                margin-bottom: 40px;
+            }
+
+            .quote-box h4 {
+                font-size: 20px;
+            }
+
+            .quote-box p {
+                font-size: 14px;
+            }
+
+            .gallery-title {
+                font-size: 23px;
+            }
+
+            .gallery-subtitle {
+                font-size: 14px;
+            }
+
+            .photo-card img {
+                height: 210px;
+            }
+
+            .photo-info h5 {
+                font-size: 17px;
+            }
+
+            .photo-info p {
+                font-size: 13px;
+            }
+
+            .back-button {
+                padding: 11px 20px;
+                font-size: 13px;
+            }
+
+            .footer {
+                padding: 28px 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <img src="/images/logo-sekolah.png"
+                 alt="Logo SMA Pusaka Abadi"
+                 class="school-logo">
+            <span>SMA PUSAKA ABADI JAKARTA</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="/profil">Profil</a></li>
+                <li class="nav-item"><a class="nav-link" href="/akademik">Akademik</a></li>
+                <li class="nav-item"><a class="nav-link" href="/berita">Berita</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/galeri">Galeri Kegiatan</a></li>
+                <li class="nav-item"><a class="nav-link" href="/kontak">Kontak</a></li>
+                <li class="nav-item"><a class="nav-link" href="/ppdb">PPDB</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero-religi">
+    <div class="container">
+        <h1>Galeri Kegiatan Keagamaan</h1>
+        <p>
+            Membentuk generasi yang beriman, berakhlak mulia,
+            memiliki kepedulian, dan menjunjung tinggi nilai-nilai kebaikan.
+        </p>
+    </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro">
+    <div class="container">
+        <h2>Menumbuhkan Iman dan Karakter Mulia</h2>
+        <p>
+            Berbagai kegiatan pembinaan spiritual dan penguatan karakter
+            menjadi bagian dari pengalaman pendidikan di SMA Pusaka Abadi Jakarta.
+        </p>
+    </div>
+</section>
+
+<!-- KUTIPAN -->
+<section class="container">
+    <div class="quote-box">
+        <h4>Iman, Ilmu, dan Akhlak</h4>
+        <p>
+            Pendidikan bukan hanya membangun kecerdasan,
+            tetapi juga membentuk pribadi yang berkarakter,
+            peduli, dan bertanggung jawab.
+        </p>
+    </div>
+</section>
+
+<!-- GALERI FOTO -->
+<section class="container pb-5">
+
+    <div class="text-center mb-5">
+        <h2 class="gallery-title">Dokumentasi Kegiatan</h2>
+        <div class="gallery-line"></div>
+        <p class="gallery-subtitle">
+            Momen pembinaan spiritual, kebersamaan, dan penguatan karakter.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=900&q=80"
+                    alt="Kegiatan keagamaan" onclick="lihatFoto(this)">
+                <div class="photo-info">
+                    <h5>Pembinaan Keagamaan</h5>
+                    <p>Kegiatan pembinaan spiritual dan penguatan nilai-nilai keimanan.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80"
+                    alt="Kebersamaan siswa" onclick="lihatFoto(this)">
+                <div class="photo-info">
+                    <h5>Kebersamaan dan Silaturahmi</h5>
+                    <p>Menumbuhkan persaudaraan, toleransi, dan saling menghargai.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+                    alt="Kegiatan bersama" onclick="lihatFoto(this)">
+                <div class="photo-info">
+                    <h5>Peringatan Hari Besar</h5>
+                    <p>Memperingati hari besar keagamaan melalui kegiatan edukatif dan positif.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80"
+                    alt="Kegiatan edukasi" onclick="lihatFoto(this)">
+                <div class="photo-info">
+                    <h5>Seminar dan Kajian</h5>
+                    <p>Memperluas wawasan dan pemahaman nilai-nilai kehidupan.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80"
+                    alt="Kegiatan kepedulian" onclick="lihatFoto(this)">
+                <div class="photo-info">
+                    <h5>Kepedulian dan Berbagi</h5>
+                    <p>Mengembangkan sikap empati dan kepedulian terhadap sesama.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80"
+                    alt="Pendidikan karakter" onclick="lihatFoto(this)">
+                <div class="photo-info">
+                    <h5>Pendidikan Karakter</h5>
+                    <p>Membangun sikap disiplin, tanggung jawab, dan perilaku terpuji.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="/galeri" class="back-button">
+            ← Kembali ke Galeri Kegiatan
+        </a>
+    </div>
+
+</section>
+
+<!-- MODAL FOTO -->
+<div class="modal fade" id="fotoModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-dark">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="fotoBesar" src="" class="img-fluid rounded" alt="Foto kegiatan">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    © 2026 SMA Pusaka Abadi Jakarta. Hak Cipta Dilindungi.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function lihatFoto(gambar) {
+        document.getElementById('fotoBesar').src = gambar.src;
+
+        const modal = new bootstrap.Modal(
+            document.getElementById('fotoModal')
+        );
+
+        modal.show();
+    }
+</script>
+
+</body>
+</html>

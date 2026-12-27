@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - SMA Pusaka Abadi Jakarta</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #071629;
+            --blue: #123b65;
+            --electric: #168bff;
+            --gold: #f5c451;
+            --light: #f3f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: #26364a;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: linear-gradient(120deg, var(--navy), var(--blue));
+            padding: 22px 0;
+            color: white;
+            box-shadow: 0 5px 20px rgba(7, 22, 41, .15);
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .page-container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 29px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #718096;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .contact-panel {
+            background: white;
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 10px 35px rgba(7, 22, 41, .07);
+            border: 1px solid #e8edf4;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #8491a3;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #26364a;
+            margin-bottom: 9px;
+        }
+
+        .form-control {
+            border: 1px solid #dce4ee;
+            border-radius: 10px;
+            padding: 13px 15px;
+            font-size: 14px;
+            color: #26364a;
+            transition: .2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--electric);
+            box-shadow: 0 0 0 3px rgba(22, 139, 255, .12);
+        }
+
+        textarea.form-control {
+            min-height: 105px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .field-icon {
+            display: inline-flex;
+            width: 35px;
+            height: 35px;
+            align-items: center;
+            justify-content: center;
+            background: #eaf3ff;
+            border-radius: 9px;
+            margin-right: 8px;
+            font-size: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--electric), var(--blue));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 25px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .btn-save:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(22, 139, 255, .25);
+        }
+
+        .btn-back {
+            display: inline-block;
+            color: #52647a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 13px 18px;
+            border: 1px solid #dce4ee;
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .btn-back:hover {
+            background: #f3f6fb;
+            color: var(--navy);
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .info-note {
+            background: #f0f6ff;
+            border-left: 4px solid var(--electric);
+            padding: 15px 18px;
+            border-radius: 8px;
+            color: #52647a;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #98a4b3;
+            font-size: 12px;
+            padding: 25px 15px;
+        }
+
+        @media (max-width: 576px) {
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .contact-panel {
+                padding: 22px 18px;
+            }
+
+            .action-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .action-buttons a,
+            .action-buttons button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <a href="/admin/dashboard" class="brand">
+                SMA PUSAKA ABADI <span>JAKARTA</span>
+            </a>
+
+            <a href="/admin/dashboard" class="btn btn-sm btn-outline-light">
+                ← Dashboard Admin
+            </a>
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <!-- JUDUL HALAMAN -->
+        <div class="page-heading">
+            <h1>Kelola Informasi Kontak</h1>
+            <p>
+                Atur informasi alamat, nomor telepon, email, dan jam operasional
+                yang ditampilkan pada halaman Kontak website sekolah.
+            </p>
+        </div>
+
+        <!-- NOTIFIKASI -->
+        <% if (status === 'berhasil') { %>
+            <div class="alert alert-success">
+                <strong>Berhasil!</strong> Informasi kontak sekolah berhasil diperbarui.
+            </div>
+        <% } else if (status === 'gagal') { %>
+            <div class="alert alert-danger">
+                <strong>Gagal!</strong> Informasi kontak tidak dapat disimpan.
+                Periksa kembali isian Anda.
+            </div>
+        <% } %>
+
+        <!-- FORM -->
+        <div class="contact-panel">
+
+            <h5 class="section-title">Informasi Kontak Sekolah</h5>
+
+            <p class="section-description">
+                Perubahan yang disimpan akan langsung ditampilkan pada halaman Kontak.
+            </p>
+
+            <div class="info-note">
+                <strong>Petunjuk:</strong>
+                Silakan ubah informasi pada kolom yang tersedia.
+                Pastikan semua kolom terisi sebelum menekan tombol Simpan Perubahan.
+            </div>
+
+            <form action="/admin/kontak-info" method="POST">
+
+                <!-- ALAMAT -->
+                <div class="form-group">
+                    <label for="alamat" class="form-label">
+                        <span class="field-icon">📍</span>
+                        Alamat Sekolah
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="alamat"
+                        name="alamat"
+                        placeholder="Masukkan alamat lengkap sekolah"
+                        required
+                    ><%= kontak.alamat %></textarea>
+                </div>
+
+                <!-- TELEPON -->
+                <div class="form-group">
+                    <label for="telepon" class="form-label">
+                        <span class="field-icon">📱</span>
+                        Nomor Telepon
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="telepon"
+                        name="telepon"
+                        value="<%= kontak.telepon %>"
+                        placeholder="Masukkan nomor telepon sekolah"
+                        required
+                    >
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        <span class="field-icon">✉️</span>
+                        Email Sekolah
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        value="<%= kontak.email %>"
+                        placeholder="Masukkan email sekolah"
+                        required
+                    >
+                </div>
+
+                <!-- JAM OPERASIONAL -->
+                <div class="form-group">
+                    <label for="jam_operasional" class="form-label">
+                        <span class="field-icon">🕒</span>
+                        Jam Operasional
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        id="jam_operasional"
+                        name="jam_operasional"
+                        placeholder="Contoh: Senin – Jumat&#10;Pukul 07:00 – 15:00 WIB"
+                        required
+                    ><%= kontak.jam_operasional %></textarea>
+
+                    <small class="text-muted">
+                        Gunakan Enter untuk memisahkan baris informasi jam operasional.
+                    </small>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- TOMBOL -->
+                <div class="action-buttons d-flex gap-2 flex-wrap">
+
+                    <button type="submit" class="btn-save">
+                        💾 Simpan Perubahan
+                    </button>
+
+                    <a href="/admin/dashboard" class="btn-back">
+                        Kembali ke Dashboard
+                    </a>
+
+                    <a href="/kontak" target="_blank" class="btn-back">
+                        Lihat Halaman Kontak ↗
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        © <%= new Date().getFullYear() %> SMA Pusaka Abadi Jakarta.
+        Seluruh Hak Dilindungi.
+    </footer>
+
+</body>
+</html>

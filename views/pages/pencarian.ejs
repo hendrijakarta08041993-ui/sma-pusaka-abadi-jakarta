@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - SMA Pusaka Abadi Jakarta</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f7fc;
+            color: #14263d;
+        }
+
+        .search-navbar {
+            background: #071629;
+            padding: 18px 0;
+        }
+
+        .search-brand {
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .search-brand span { color: #65b8ff; }
+
+        .search-hero {
+            background: linear-gradient(120deg, #071629, #123b65);
+            padding: 65px 0 85px;
+            color: white;
+        }
+
+        .search-hero h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .search-hero p {
+            color: #c8d9eb;
+            font-size: 14px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 9px;
+            border-radius: 13px;
+            max-width: 760px;
+            margin-top: 28px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 12px;
+            color: #14263d;
+        }
+
+        .search-form button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 23px;
+            background: #168bff;
+            color: white;
+            font-weight: 700;
+        }
+
+        .results-section {
+            padding: 55px 0 85px;
+        }
+
+        .results-info {
+            color: #68788c;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .result-card {
+            display: block;
+            height: 100%;
+            padding: 25px;
+            background: white;
+            border: 1px solid #e5edf6;
+            border-radius: 15px;
+            text-decoration: none;
+            transition: .3s;
+            box-shadow: 0 7px 22px rgba(7,22,41,.04);
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+            border-color: #168bff;
+            box-shadow: 0 15px 35px rgba(7,22,41,.09);
+        }
+
+        .result-category {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #eaf4ff;
+            color: #0872d8;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .result-card h2 {
+            color: #102b4c;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .result-card p {
+            color: #68788c;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .result-link {
+            color: #168bff;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .empty-result {
+            background: white;
+            border-radius: 18px;
+            padding: 55px 20px;
+            text-align: center;
+            border: 1px solid #e5edf6;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty-result h2 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #102b4c;
+        }
+
+        .empty-result p {
+            color: #68788c;
+            font-size: 13px;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            background: #168bff;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .search-footer {
+            background: #071629;
+            color: #aebfd2;
+            padding: 25px 0;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media(max-width: 576px) {
+            .search-form {
+                flex-wrap: wrap;
+            }
+
+            .search-form input {
+                width: 100%;
+            }
+
+            .search-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="search-navbar">
+    <div class="container">
+        <a href="/" class="search-brand">
+            SMA <span>PUSAKA ABADI JAKARTA</span>
+        </a>
+    </div>
+</nav>
+
+<header class="search-hero">
+    <div class="container">
+        <div class="small fw-bold mb-3" style="color:#8fcaff; letter-spacing:2px;">
+            SCHOOL INFORMATION SEARCH
+        </div>
+
+        <h1>Hasil Pencarian</h1>
+        <p>Temukan informasi yang Anda butuhkan di website sekolah.</p>
+
+        <form action="/pencarian" method="GET" class="search-form">
+            <input
+                type="search"
+                name="q"
+                placeholder="Ketik informasi yang ingin dicari..."
+                value="<%= keyword %>"
+                required
+            >
+            <button type="submit">Cari Informasi →</button>
+        </form>
+    </div>
+</header>
+
+<section class="results-section">
+    <div class="container">
+
+        <% if (keyword) { %>
+
+            <div class="results-info">
+                Ditemukan <strong><%= results.length %></strong> hasil
+                untuk pencarian "<strong><%= keyword %></strong>".
+            </div>
+
+            <% if (results.length > 0) { %>
+
+                <div class="row g-4">
+                    <% results.forEach(item => { %>
+                        <div class="col-md-6 col-lg-4">
+                            <a href="<%= item.url %>" class="result-card">
+                                <span class="result-category">
+                                    <%= item.category %>
+                                </span>
+
+                                <h2><%= item.title %></h2>
+
+                                <p><%= item.description %></p>
+
+                                <span class="result-link">
+                                    Buka Halaman →
+                                </span>
+                            </a>
+                        </div>
+                    <% }) %>
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-result">
+                    <div class="empty-icon">🔎</div>
+                    <h2>Informasi Belum Ditemukan</h2>
+                    <p>
+                        Maaf, belum ada informasi yang cocok dengan kata
+                        "<%= keyword %>".
+                        Coba gunakan kata kunci yang berbeda.
+                    </p>
+                    <a href="/" class="back-home">Kembali ke Beranda</a>
+                </div>
+
+            <% } %>
+
+        <% } else { %>
+
+            <div class="empty-result">
+                <div class="empty-icon">🔍</div>
+                <h2>Mulai Pencarian Anda</h2>
+                <p>Masukkan kata kunci untuk menemukan informasi sekolah.</p>
+                <a href="/" class="back-home">Kembali ke Beranda</a>
+            </div>
+
+        <% } %>
+
+    </div>
+</section>
+
+<footer class="search-footer">
+    © 2026 SMA Pusaka Abadi Jakarta. Hak Cipta Dilindungi.
+</footer>
+
+</body>
+</html>

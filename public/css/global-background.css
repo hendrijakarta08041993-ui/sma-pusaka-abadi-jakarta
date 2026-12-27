@@ -1,0 +1,9 @@
+
+body {
+    background-color: var(--website-bg-color, #f3f6fb) !important;
+    background-image: var(--website-bg-image, none) !important;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}

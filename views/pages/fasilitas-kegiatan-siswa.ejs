@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: #263449;
+            background: #fff;
+        }
+
+        .navbar {
+            background: #102b50;
+            padding: 17px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .hero {
+            min-height: 510px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(9,30,57,.94), rgba(9,30,57,.40)),
+                url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=85&w=1800')
+                center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            padding: 90px 0;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 9px 17px;
+            border: 1px solid rgba(255,255,255,.4);
+            border-radius: 30px;
+            color: #f4c542;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            color: #e2eaf3;
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 650px;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            background: #f4c542;
+            color: #102b50;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 18px;
+            transition: .3s;
+        }
+
+        .btn-gold:hover {
+            background: white;
+            color: #102b50;
+            transform: translateY(-3px);
+        }
+
+        .section-space {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: #bd941e;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            color: #102b50;
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            margin: 12px 0 20px;
+        }
+
+        .intro-text {
+            color: #64748b;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .intro-image {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(16,43,80,.12);
+        }
+
+        .program-section {
+            background: #f4f7fb;
+        }
+
+        .program-card {
+            height: 100%;
+            padding: 32px 27px;
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 16px;
+            transition: .3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(16,43,80,.10);
+        }
+
+        .program-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: #edf3fa;
+            color: #102b50;
+            font-size: 26px;
+            margin-bottom: 22px;
+        }
+
+        .program-card h5 {
+            color: #102b50;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .program-card p {
+            color: #718096;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .value-card {
+            padding: 25px;
+            border-left: 4px solid #f4c542;
+            background: #f4f7fb;
+            border-radius: 8px;
+            margin-bottom: 17px;
+        }
+
+        .value-card h6 {
+            color: #102b50;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .value-card p {
+            color: #718096;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .closing-section {
+            background: #102b50;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .closing-section h2 {
+            font-weight: 800;
+            font-size: clamp(27px, 4vw, 40px);
+            max-width: 850px;
+            margin: 0 auto 20px;
+            line-height: 1.4;
+        }
+
+        .closing-section p {
+            color: #d4deea;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #091d35;
+            color: #cbd5e1;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 440px;
+            }
+
+            .section-space {
+                padding: 60px 0;
+            }
+
+            .intro-image {
+                height: 280px;
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/profil">
+                SMA PUSAKA ABADI
+            </a>
+
+            <a href="/profil" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-arrow-left"></i>
+                Kembali ke Profil
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-label">FASILITAS PENGEMBANGAN DIRI</span>
+
+                <h1>Ruang Kegiatan Siswa</h1>
+
+                <p>
+                    Tempat tumbuhnya ide, kepemimpinan, kreativitas,
+                    dan kolaborasi untuk membentuk generasi yang aktif
+                    serta berkarakter.
+                </p>
+
+                <a href="#tentang" class="btn-gold">
+                    Jelajahi Ruang Kegiatan
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section-space" id="tentang">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="section-label">RUANG EKSPRESI SISWA</span>
+
+                    <h2 class="section-title">
+                        Setiap Siswa Memiliki Potensi untuk Berkembang
+                    </h2>
+
+                    <p class="intro-text">
+                        Ruang Kegiatan Siswa merupakan fasilitas pendukung
+                        aktivitas peserta didik di luar pembelajaran kelas.
+                        Tempat ini dapat dimanfaatkan untuk berdiskusi,
+                        merencanakan kegiatan, mengembangkan organisasi,
+                        dan membangun kerja sama.
+                    </p>
+
+                    <p class="intro-text">
+                        Melalui berbagai aktivitas positif, peserta didik
+                        memperoleh kesempatan untuk belajar bertanggung
+                        jawab, menyampaikan gagasan, dan mengembangkan
+                        potensi diri.
+                    </p>
+                </div>
+
+                <div class="col-lg-6">
+                    <img
+                        src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=85&w=1200"
+                        alt="Kegiatan kolaborasi siswa"
+                        class="intro-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section class="section-space program-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-label">AKTIVITAS SISWA</span>
+
+                <h2 class="section-title">
+                    Ruang untuk Berkarya dan Berkolaborasi
+                </h2>
+
+                <p class="intro-text mx-auto" style="max-width:680px;">
+                    Berbagai kegiatan dapat dikembangkan untuk mendukung
+                    pengalaman belajar yang lebih luas dan bermakna.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+
+                        <h5>Organisasi Siswa</h5>
+
+                        <p>
+                            Mengembangkan kemampuan kepemimpinan,
+                            tanggung jawab, dan pengelolaan organisasi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+
+                        <h5>Kreativitas dan Ide</h5>
+
+                        <p>
+                            Menjadi tempat bertukar gagasan,
+                            merancang karya, dan mengembangkan inovasi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+
+                        <h5>Diskusi dan Kolaborasi</h5>
+
+                        <p>
+                            Mendorong komunikasi, pemecahan masalah,
+                            dan kerja sama antarpeserta didik.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+
+                        <h5>Perencanaan Kegiatan</h5>
+
+                        <p>
+                            Mendukung persiapan program sekolah,
+                            kegiatan sosial, dan aktivitas siswa.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT DEVELOPMENT -->
+    <section class="section-space">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <img
+                        src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=85&w=1200"
+                        alt="Siswa bekerja sama dalam kegiatan"
+                        class="intro-image">
+                </div>
+
+                <div class="col-lg-7">
+                    <span class="section-label">PEMBENTUKAN KARAKTER</span>
+
+                    <h2 class="section-title">
+                        Belajar Menjadi Pemimpin dan Pribadi yang Mandiri
+                    </h2>
+
+                    <p class="intro-text">
+                        Pengalaman berorganisasi dan bekerja bersama
+                        membantu peserta didik mengembangkan kemampuan
+                        yang berguna dalam kehidupan sehari-hari.
+                    </p>
+
+                    <div class="value-card">
+                        <h6><i class="bi bi-star-fill me-2"></i>Kepemimpinan</h6>
+                        <p>Berani mengambil inisiatif dan bertanggung jawab.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <h6><i class="bi bi-handshake me-2"></i>Kerja Sama</h6>
+                        <p>Menghargai perbedaan dan mencapai tujuan bersama.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <h6><i class="bi bi-lightning-charge-fill me-2"></i>Kreativitas</h6>
+                        <p>Mengembangkan ide dan menghasilkan karya positif.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <h6><i class="bi bi-shield-check me-2"></i>Tanggung Jawab</h6>
+                        <p>Melaksanakan tugas dengan disiplin dan konsisten.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing-section">
+        <div class="container">
+            <h2>
+                Dari Ruang Kegiatan, Lahir Generasi yang Aktif,
+                Kreatif, dan Berkarakter.
+            </h2>
+
+            <p>
+                SMA Pusaka Abadi Jakarta mendukung pengembangan potensi
+                peserta didik melalui pengalaman, kolaborasi,
+                dan kegiatan yang bermakna.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            &copy; 2026 SMA Pusaka Abadi Jakarta.
+            Membangun Generasi Unggul dan Berkarakter.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

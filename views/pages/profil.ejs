@@ -1,0 +1,1136 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/modern.css">
+
+    <style>
+        /* =========================
+           DASAR WEBSITE
+        ========================= */
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #26374a;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .main-navbar {
+            background: linear-gradient(110deg, #061a40, #09285d, #061a40) !important;
+            padding: 15px 0;
+            border-bottom: 4px solid #f5c451;
+            border-radius: 0 0 22px 22px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.2);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .main-navbar .brand-name {
+            display: inline-flex;
+            align-items: center;
+            color: #fff !important;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: .3px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .school-logo {
+    width: 190px;
+    height: 60px;
+    object-fit: contain;
+    margin-right: 12px;
+}
+
+        .main-navbar .nav-link {
+            color: #fff !important;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 15px !important;
+            border-radius: 10px;
+            transition: .3s ease;
+        }
+
+        .main-navbar .nav-link:hover,
+        .main-navbar .nav-link.active {
+            color: #071629 !important;
+            background: linear-gradient(135deg, #ffe17a, #f5b928);
+        }
+
+        .main-navbar .btn-nav {
+            background: linear-gradient(135deg, #ffe17a, #f5b928) !important;
+            color: #071629 !important;
+            border: none;
+            border-radius: 30px;
+            padding: 13px 23px !important;
+            font-weight: 800;
+        }
+
+        /* =========================
+           HERO PROFIL
+        ========================= */
+
+        .profile-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 430px;
+            padding: 120px 0 90px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            background: #071629 !important;
+        }
+
+        .profile-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+
+            background-image:
+                linear-gradient(
+                    90deg,
+                    rgba(5,17,33,.90) 0%,
+                    rgba(5,24,46,.75) 50%,
+                    rgba(5,24,46,.48) 100%
+                ),
+                var(--hero-slide-image, none);
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .profile-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-hero .hero-label {
+            display: inline-block;
+            color: #f5c451;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .profile-hero h1 {
+            color: #fff;
+            font-size: clamp(34px, 5vw, 58px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .profile-hero h1 span {
+            color: #f5c451 !important;
+        }
+
+        .profile-hero p {
+            color: #f1f5fa;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .breadcrumb-modern {
+            margin-top: 25px;
+            color: #f5c451;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .breadcrumb-modern a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .breadcrumb-modern a:hover {
+            color: #f5c451;
+        }
+
+        /* =========================
+           JUDUL SECTION
+        ========================= */
+
+        .section-label {
+            color: #168bff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-heading {
+            color: #071629;
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin: 15px 0 20px;
+        }
+
+        .section-description {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           SEJARAH SEKOLAH
+        ========================= */
+
+        .profile-section {
+            padding: 85px 0;
+            background: #fff;
+        }
+
+        .history-card {
+            height: 100%;
+            background: #f3f7fc;
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid #e4ebf4;
+        }
+
+        .history-number {
+            font-size: 65px;
+            font-weight: 800;
+            color: #d9eaff;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .history-detail-card {
+            height: 100%;
+            background: #fff;
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid #e4ebf4;
+            box-shadow: 0 10px 30px rgba(7,22,41,.07);
+        }
+
+        .history-detail-card h2 {
+            color: #071629;
+            font-weight: 800;
+        }
+
+        .history-detail-card p {
+            color: #334155;
+            font-size: 15px;
+            line-height: 2;
+            font-weight: 500;
+        }
+
+        /* =========================
+           FASILITAS SEKOLAH
+        ========================= */
+
+        .facilities-section {
+            background: #f3f7fc;
+            padding: 85px 0;
+        }
+
+        .facility-card {
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            background: #fff;
+            border-radius: 17px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 5px 22px rgba(7,22,41,.07);
+            transition: .3s;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(7,22,41,.14);
+        }
+
+        .facility-image-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facility-image {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s;
+        }
+
+        .facility-card:hover .facility-image {
+            transform: scale(1.04);
+        }
+
+        .facility-image-wrap::after {
+            content: "Lihat Detail";
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(7,22,41,.85);
+            color: #fff;
+            padding: 7px 12px;
+            font-size: 11px;
+            border-radius: 20px;
+        }
+
+        .facility-content {
+            padding: 22px;
+        }
+
+        .facility-content h5 {
+            color: #071629;
+            font-weight: 800;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .facility-content p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .facility-link {
+            color: #168bff;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        /* =========================
+           VISI SEKOLAH
+        ========================= */
+
+        .vision-section {
+            background: #071629;
+            padding: 85px 0;
+        }
+
+        .vision-card {
+            height: 100%;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,.15);
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.12),
+                rgba(255,255,255,.04)
+            );
+        }
+
+        .vision-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: rgba(22,139,255,.2);
+            color: #58aaff;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .vision-card h2 {
+            color: #fff;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .vision-card p {
+            color: #d1dfef;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-top: 20px;
+        }
+
+        .vision-section .section-label {
+            color: #f5c451;
+        }
+
+        /* =========================
+           MISI SEKOLAH
+        ========================= */
+
+        .mission-section {
+            padding: 85px 0;
+            background: #f3f7fc;
+        }
+
+        .mission-card {
+            height: 100%;
+            background: #fff;
+            border: 1px solid #e4ebf4;
+            border-radius: 16px;
+            padding: 28px;
+            transition: .3s;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(7,22,41,.1);
+        }
+
+        .mission-number {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf3ff;
+            color: #168bff;
+            font-weight: 800;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .mission-card h5 {
+            color: #071629;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .mission-card p {
+            color: #526579;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* =========================
+           NILAI PENDIDIKAN
+        ========================= */
+
+        .values-section {
+            padding: 85px 0;
+            background: #fff;
+        }
+
+        .value-card {
+            height: 100%;
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 17px;
+            transition: .3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(7,22,41,.08);
+        }
+
+        .value-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf3ff;
+            color: #168bff;
+            font-size: 27px;
+        }
+
+        .value-card h5 {
+            color: #071629;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .value-card p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .profile-cta {
+            padding: 65px 0;
+            background: linear-gradient(120deg, #071629, #123b65);
+            text-align: center;
+        }
+
+        .profile-cta h2 {
+            color: #fff;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .profile-cta p {
+            color: #eaf3ff;
+        }
+
+        .btn-profile {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ffe17a, #f5b928);
+            color: #071629;
+            font-weight: 800;
+            text-decoration: none;
+            margin-top: 12px;
+            transition: .3s;
+        }
+
+        .btn-profile:hover {
+            background: #fff;
+            color: #071629;
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer-modern {
+            background: #071629;
+            color: #c5d5e8;
+            padding: 45px 0 20px;
+        }
+
+        .footer-modern h4,
+        .footer-modern h5 {
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .footer-modern a {
+            color: #c5d5e8;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .footer-modern a:hover {
+            color: #f5c451;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 20px;
+            margin-top: 25px;
+            font-size: 12px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 991px) {
+            .main-navbar .navbar-collapse {
+                padding-top: 18px;
+            }
+
+            .main-navbar .school-logo {
+                width: 52px;
+                height: 52px;
+            }
+
+            .main-navbar .brand-name {
+                font-size: 16px;
+            }
+
+            .main-navbar .nav-link {
+                padding: 10px 12px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-hero {
+                min-height: 360px;
+                padding: 90px 0 65px;
+                text-align: center;
+            }
+
+            .profile-hero p {
+                font-size: 15px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .profile-section,
+            .mission-section,
+            .values-section,
+            .vision-section,
+            .facilities-section {
+                padding: 60px 0;
+            }
+
+            .section-heading {
+                font-size: 28px;
+            }
+
+            .history-card,
+            .history-detail-card,
+            .vision-card {
+                padding: 25px;
+            }
+
+            .facility-image {
+                height: 200px;
+            }
+
+            .profile-cta h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+
+    <%- include('../partials/global-background') %>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+        <div class="container">
+
+        <a class="navbar-brand brand-name" href="/">
+    <img src="/images/logo-sekolah.png"
+         alt="Logo SMA Pusaka Abadi Jakarta"
+         class="school-logo">
+        </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Buka navigasi">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Beranda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/profil">Profil</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/akademik">Akademik</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/berita">Berita</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/kontak">Kontak</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn-nav" href="/ppdb">
+                            Pendaftaran PPDB
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="profile-hero">
+        <div class="container">
+
+            <div class="hero-label">
+                <%= konten.hero.label %>
+            </div>
+
+            <h1>
+                <%= konten.hero.title %>
+                <br>
+                <span>
+                    <%= konten.hero.highlight %>
+                </span>
+            </h1>
+
+            <p>
+                <%= konten.hero.description %>
+            </p>
+
+            <div class="breadcrumb-modern">
+                <a href="/">Beranda</a>
+                &nbsp; / &nbsp;
+                Profil Sekolah
+            </div>
+
+        </div>
+    </header>
+
+    <!-- SEJARAH SEKOLAH -->
+    <section class="profile-section">
+        <div class="container">
+
+            <div class="row align-items-stretch g-4">
+
+                <div class="col-lg-5">
+                    <div class="history-card">
+
+                        <div class="history-number">01</div>
+
+                        <div class="section-label">
+                            OUR STORY
+                        </div>
+
+                        <h2 class="section-heading">
+                            <%= konten.sejarah.title %>
+                        </h2>
+
+                        <p class="section-description">
+                            Mengenal perjalanan dan perkembangan
+                            SMA Pusaka Abadi Jakarta dalam membangun
+                            pendidikan berkualitas.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="history-detail-card">
+
+                        <div class="section-label">
+                            SEJARAH SEKOLAH
+                        </div>
+
+                        <h2 class="section-heading">
+                            SMA Pusaka Abadi Jakarta
+                        </h2>
+
+                        <p>
+                            <%= konten.sejarah.description %>
+                        </p>
+
+                        <p>
+                            Melalui proses pendidikan yang berkualitas,
+                            sekolah berupaya mengembangkan potensi
+                            akademik dan nonakademik peserta didik
+                            sebagai bekal menghadapi tantangan masa depan.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FASILITAS SEKOLAH -->
+    <section class="facilities-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <div class="section-label">
+                    OUR FACILITIES
+                </div>
+
+                <h2 class="section-heading">
+                    Fasilitas Sekolah
+                </h2>
+
+                <p class="section-description">
+                    Fasilitas pendukung pembelajaran, kreativitas,
+                    dan pengembangan potensi peserta didik.
+                    Pilih fasilitas untuk melihat informasi lebih lanjut.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- LABORATORIUM -->
+                <div class="col-md-6 col-lg-3">
+                    <a
+                        href="/profil/fasilitas/laboratorium"
+                        class="facility-card text-decoration-none">
+
+                        <div class="facility-image-wrap">
+                            <img
+                                class="facility-image"
+                                src="<%= fotoKartu.profil_laboratorium || '/images/laboratorium.jpg' %>"
+                                alt="Laboratorium SMA Pusaka Abadi Jakarta">
+                        </div>
+
+                        <div class="facility-content">
+
+                            <h5>Laboratorium</h5>
+
+                            <p>
+                                Sarana praktik, eksperimen,
+                                dan pembelajaran sains.
+                            </p>
+
+                            <span class="facility-link">
+                                Jelajahi fasilitas
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+                    </a>
+                </div>
+
+                <!-- AREA OLAHRAGA -->
+                <div class="col-md-6 col-lg-3">
+                    <a
+                        href="/profil/fasilitas/olahraga"
+                        class="facility-card text-decoration-none">
+
+                        <div class="facility-image-wrap">
+                            <img
+                                class="facility-image"
+                                src="<%= fotoKartu.profil_olahraga || '/images/area-olahraga.jpg' %>"
+                                alt="Area Olahraga SMA Pusaka Abadi Jakarta">
+                        </div>
+
+                        <div class="facility-content">
+
+                            <h5>Area Olahraga</h5>
+
+                            <p>
+                                Fasilitas aktivitas fisik,
+                                kebugaran, dan sportivitas.
+                            </p>
+
+                            <span class="facility-link">
+                                Jelajahi fasilitas
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+                    </a>
+                </div>
+
+                <!-- PERPUSTAKAAN -->
+                <div class="col-md-6 col-lg-3">
+                    <a
+                        href="/profil/fasilitas/perpustakaan"
+                        class="facility-card text-decoration-none">
+
+                        <div class="facility-image-wrap">
+                            <img
+                                class="facility-image"
+                                src="<%= fotoKartu.profil_perpustakaan || 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=85&w=800' %>"
+                                alt="Perpustakaan SMA Pusaka Abadi Jakarta">
+                        </div>
+
+                        <div class="facility-content">
+
+                            <h5>Perpustakaan</h5>
+
+                            <p>
+                                Ruang literasi, membaca,
+                                riset, dan pengembangan wawasan.
+                            </p>
+
+                            <span class="facility-link">
+                                Jelajahi fasilitas
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+                    </a>
+                </div>
+
+                <!-- RUANG KEGIATAN SISWA -->
+                <div class="col-md-6 col-lg-3">
+                    <a
+                        href="/profil/fasilitas/kegiatan-siswa"
+                        class="facility-card text-decoration-none">
+
+                        <div class="facility-image-wrap">
+                            <img
+                                class="facility-image"
+                                src="<%= fotoKartu.profil_kegiatan_siswa || '/images/ruang-kegiatan-siswa.jpg' %>"
+                                alt="Ruang Kegiatan Siswa SMA Pusaka Abadi Jakarta">
+                        </div>
+
+                        <div class="facility-content">
+
+                            <h5>Ruang Kegiatan Siswa</h5>
+
+                            <p>
+                                Ruang pengembangan organisasi,
+                                kreativitas, dan kolaborasi siswa.
+                            </p>
+
+                            <span class="facility-link">
+                                Jelajahi fasilitas
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- VISI SEKOLAH -->
+    <section class="vision-section">
+        <div class="container">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-4">
+
+                    <div class="section-label">
+                        OUR DIRECTION
+                    </div>
+
+                    <h2 class="text-white fw-bold mt-3">
+                        Arah dan Tujuan Pendidikan
+                    </h2>
+
+                    <p class="text-white-50 mt-3">
+                        Menjadikan visi sebagai arah pengembangan
+                        sekolah dan misi sebagai langkah nyata
+                        dalam penyelenggaraan pendidikan.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="vision-card">
+
+                        <div class="vision-icon">
+                            <i class="bi bi-stars"></i>
+                        </div>
+
+                        <div class="section-label">
+                            VISI SEKOLAH
+                        </div>
+
+                        <h2>
+                            Visi SMA Pusaka Abadi Jakarta
+                        </h2>
+
+                        <p>
+                            <%= konten.visi %>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MISI SEKOLAH -->
+    <section class="mission-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <div class="section-label">
+                    OUR MISSION
+                </div>
+
+                <h2 class="section-heading">
+                    Misi Sekolah
+                </h2>
+
+                <p class="section-description">
+                    Langkah nyata dalam mewujudkan tujuan
+                    pendidikan SMA Pusaka Abadi Jakarta.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <% konten.misi.forEach((misi, index) => { %>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="mission-card">
+
+                            <div class="mission-number">
+                                <%= String(index + 1).padStart(2, '0') %>
+                            </div>
+
+                            <h5>
+                                <%= misi %>
+                            </h5>
+
+                            <p>
+                                <%= misi %>
+                            </p>
+
+                        </div>
+                    </div>
+
+                <% }); %>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NILAI-NILAI PENDIDIKAN -->
+    <section class="values-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <div class="section-label">
+                    OUR CORE VALUES
+                </div>
+
+                <h2 class="section-heading">
+                    Nilai-Nilai Pendidikan
+                </h2>
+
+            </div>
+
+            <% const ikonNilai = [
+                'bi-trophy',
+                'bi-shield-check',
+                'bi-lightbulb',
+                'bi-heart'
+            ]; %>
+
+            <div class="row g-4">
+
+                <% konten.nilai.forEach((nilai, index) => { %>
+
+                    <div class="col-6 col-lg-3">
+                        <div class="value-card">
+
+                            <div class="value-icon">
+                                <i class="bi <%= ikonNilai[index % ikonNilai.length] %>"></i>
+                            </div>
+
+                            <h5>
+                                <%= nilai %>
+                            </h5>
+
+                            <p>
+                                Membangun karakter dan potensi peserta didik.
+                            </p>
+
+                        </div>
+                    </div>
+
+                <% }); %>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="profile-cta">
+        <div class="container">
+
+            <h2>
+                Kenali Lebih Dekat Sekolah Kami
+            </h2>
+
+            <p class="mt-3">
+                Temukan informasi pendidikan dan proses
+                penerimaan peserta didik baru.
+            </p>
+
+            <a href="/ppdb" class="btn-profile">
+                Informasi Pendaftaran PPDB
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-modern">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <h4>
+                        SMA PUSAKA ABADI JAKARTA
+                    </h4>
+
+                    <p class="mt-3">
+                        Mewujudkan generasi cerdas,
+                        berkarakter, dan berprestasi.
+                    </p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Menu Website</h5>
+
+                    <p><a href="/">Beranda</a></p>
+                    <p><a href="/profil">Profil</a></p>
+                    <p><a href="/akademik">Akademik</a></p>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>Informasi</h5>
+
+                    <p><a href="/berita">Berita</a></p>
+                    <p><a href="/ppdb">PPDB</a></p>
+                    <p><a href="/kontak">Kontak</a></p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom text-center">
+                © 2026 SMA Pusaka Abadi Jakarta. Hak Cipta Dilindungi.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/js/hero-slideshow.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurikulum dan Pembelajaran | SMA Pusaka Abadi</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #26364a;
+            background: #f5f8fc;
+        }
+
+        .curriculum-hero {
+            position: relative;
+            padding: 110px 0 100px;
+            color: white;
+            background:
+                linear-gradient(120deg, rgba(8, 27, 53, .96), rgba(13, 69, 119, .84)),
+                url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=85') center/cover;
+            overflow: hidden;
+        }
+
+        .curriculum-hero::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+            right: -100px;
+            top: -100px;
+            box-shadow: 0 0 0 45px rgba(255,255,255,.04),
+                        0 0 0 90px rgba(255,255,255,.03);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 9px 16px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 30px;
+            color: #80ccff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .curriculum-hero h1 {
+            max-width: 800px;
+            margin: 25px 0;
+            font-size: clamp(34px, 5vw, 58px);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .curriculum-hero p {
+            max-width: 700px;
+            color: #d8e7f6;
+            line-height: 1.9;
+        }
+
+        .btn-academic {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 23px;
+            border-radius: 9px;
+            background: #55b5ff;
+            color: #092442;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .btn-academic:hover {
+            background: white;
+            color: #102b50;
+            transform: translateY(-3px);
+        }
+
+        .section-space {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: #087bd4;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            margin-top: 12px;
+            color: #102b50;
+            font-size: clamp(27px, 4vw, 38px);
+            font-weight: 800;
+        }
+
+        .intro-text {
+            max-width: 760px;
+            color: #68788b;
+            line-height: 1.9;
+        }
+
+        .learning-card {
+            height: 100%;
+            padding: 30px;
+            border: 1px solid #e3ebf4;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 12px 35px rgba(16,43,80,.06);
+            transition: .3s;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-7px);
+            border-color: #55b5ff;
+            box-shadow: 0 18px 40px rgba(16,43,80,.12);
+        }
+
+        .learning-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            background: #e8f4ff;
+            color: #087bd4;
+            font-size: 25px;
+        }
+
+        .learning-card h4 {
+            color: #102b50;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .learning-card p {
+            margin: 0;
+            color: #718096;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .learning-highlight {
+            padding: 55px;
+            border-radius: 24px;
+            color: white;
+            background: linear-gradient(120deg, #102b50, #1267a5);
+        }
+
+        .learning-highlight h2 {
+            font-weight: 800;
+        }
+
+        .learning-highlight p {
+            color: #d6e8f7;
+            line-height: 1.9;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #80ccff;
+        }
+
+        footer {
+            padding: 25px 0;
+            background: #091d36;
+            color: #c8d6e5;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .curriculum-hero {
+                padding: 75px 0;
+            }
+
+            .learning-highlight {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="curriculum-hero">
+        <div class="container hero-content">
+
+            <a href="/akademik" class="back-link">
+                ← Kembali ke Akademik
+            </a>
+
+            <div>
+                <span class="hero-label">ACADEMIC EXCELLENCE</span>
+            </div>
+
+            <h1>Kurikulum dan Pembelajaran</h1>
+
+            <p>
+                Membangun pengalaman belajar yang bermakna, kreatif,
+                inovatif, dan berorientasi pada pengembangan potensi
+                setiap peserta didik.
+            </p>
+
+            <a href="#pendekatan" class="btn-academic">
+                Jelajahi Pembelajaran →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- PENDAHULUAN -->
+    <section class="section-space">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <span class="section-label">OUR LEARNING PHILOSOPHY</span>
+
+                <h2 class="section-title">
+                    Belajar untuk Masa Depan
+                </h2>
+
+                <p class="intro-text mx-auto mt-3">
+                    Pendidikan bukan hanya tentang memperoleh pengetahuan,
+                    tetapi juga membangun karakter, keterampilan berpikir,
+                    kreativitas, dan kemampuan menghadapi tantangan masa depan.
+                </p>
+            </div>
+
+            <div class="row g-4" id="pendekatan">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card">
+                        <div class="learning-icon">01</div>
+                        <h4>Pembelajaran Berpusat pada Siswa</h4>
+                        <p>
+                            Mendorong peserta didik untuk aktif bertanya,
+                            berdiskusi, mengeksplorasi, dan membangun pemahaman.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card">
+                        <div class="learning-icon">02</div>
+                        <h4>Berpikir Kritis dan Kreatif</h4>
+                        <p>
+                            Mengembangkan kemampuan menganalisis masalah,
+                            menghasilkan gagasan, dan menemukan solusi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card">
+                        <div class="learning-icon">03</div>
+                        <h4>Karakter dan Kolaborasi</h4>
+                        <p>
+                            Menumbuhkan tanggung jawab, disiplin, komunikasi,
+                            dan kemampuan bekerja sama.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AREA PENGEMBANGAN -->
+    <section class="section-space pt-0">
+        <div class="container">
+
+            <div class="learning-highlight">
+                <div class="row align-items-center g-4">
+
+                    <div class="col-lg-8">
+                        <span class="hero-label">FUTURE READY EDUCATION</span>
+
+                        <h2 class="mt-4 mb-3">
+                            Mengembangkan Potensi, Mempersiapkan Generasi
+                        </h2>
+
+                        <p class="mb-0">
+                            Melalui proses pembelajaran yang terarah,
+                            peserta didik diharapkan mampu mengembangkan
+                            kompetensi akademik, keterampilan hidup,
+                            dan karakter positif sebagai bekal masa depan.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="/akademik" class="btn-academic">
+                            Lihat Program Akademik →
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        © <%= new Date().getFullYear() %> SMA Pusaka Abadi Jakarta.
+        Semua Hak Dilindungi.
+    </footer>
+
+</body>
+</html>

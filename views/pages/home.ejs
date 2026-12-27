@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/modern.css">
+
+    <style>
+        :root {
+            --navy: #071629;
+            --blue: #123b65;
+            --electric: #168bff;
+            --gold: #f5c451;
+            --ink: #14263d;
+            --muted: #68788c;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        .main-navbar {
+            background: rgba(7, 22, 41, .97);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        }
+        .brand-name {
+    display: inline-flex;
+    align-items: center;
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.school-logo {
+    width: 190px;
+    height: 60px;
+    object-fit: contain;
+    margin-right: 12px;
+}
+
+.brand-name span {
+    color: #ffffff;
+}
+        .navbar-search-form {
+    display: flex;
+    align-items: center;
+    width: 190px;
+    height: 34px;
+    margin-left: 18px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,.10);
+}
+
+.navbar-search-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 5px 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 11px;
+}
+
+.navbar-search-form input::placeholder {
+    color: #c5d5e8;
+}
+
+.navbar-search-form button {
+    width: 35px;
+    height: 34px;
+    border: none;
+    background: #168bff;
+    color: white;
+    font-size: 18px;
+}
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 39px;
+            height: 39px;
+            margin-right: 9px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #168bff, #65bdff);
+            color: white;
+            font-size: 18px;
+            vertical-align: middle;
+        }
+        .brand-name span { color: #65bdff; }
+        .main-navbar .nav-link {
+            color: #dce8f5 !important;
+            font-size: 13px;
+            font-weight: 300;
+            padding: 10px 12px !important;
+            transition: .25s;
+        }
+        .main-navbar .nav-link:hover { color: #65bdff !important; }
+        .btn-nav {
+            background: var(--electric);
+            color: #fff !important;
+            padding: 11px 19px !important;
+            border-radius: 8px;
+            margin-left: 8px;
+        }
+        .btn-nav:hover { background: #0872d8; }
+
+        
+.hero-modern {
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+    isolation: isolate;
+    background: #071629;
+}
+
+
+.hero-modern::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5,17,33,.88) 0%,
+            rgba(5,24,46,.72) 48%,
+            rgba(5,24,46,.45) 100%
+        ),
+        var(--hero-slide-image, none);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.hero-modern.slide-fade::after {
+    opacity: .25;
+}
+
+
+        .hero-modern::before {
+            content: "";
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -170px;
+            top: 60px;
+        }
+        .hero-content { position: relative; z-index: 2; padding: 100px 0 115px; }
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #a9d7ff;
+            background: rgba(22,139,255,.15);
+            border: 1px solid rgba(117,187,255,.35);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+        .hero-label::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+        .hero-title {
+            color: white;
+            font-size: clamp(39px, 5.2vw, 66px);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -2.5px;
+            max-width: 760px;
+            margin-bottom: 23px;
+        }
+        .hero-title span { color: #65b8ff; }
+        .hero-description {
+            color: #d0dceb;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 570px;
+            margin-bottom: 32px;
+        }
+        .btn-hero-primary, .btn-hero-outline {
+            display: inline-block;
+            border-radius: 9px;
+            padding: 14px 23px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .25s;
+        }
+        .btn-hero-primary {
+            background: var(--electric);
+            color: white;
+            border: 1px solid var(--electric);
+            margin-right: 9px;
+        }
+        .btn-hero-primary:hover {
+            background: #0872d8;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .btn-hero-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,.5);
+        }
+        .btn-hero-outline:hover { background: white; color: var(--navy); }
+        .hero-note {
+            color: #b7c8da;
+            font-size: 11px;
+            margin-top: 30px;
+            letter-spacing: .3px;
+        }
+
+        .hero-side-card {
+            position: relative;
+            z-index: 2;
+            max-width: 360px;
+            margin: 50px auto 0;
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(8,29,52,.72);
+            border: 1px solid rgba(255,255,255,.22);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 25px 65px rgba(0,0,0,.25);
+        }
+        .hero-side-card .mini-top {
+            color: #8fcaff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+        }
+        .hero-side-card h3 {
+            color: white;
+            font-weight: 800;
+            font-size: 25px;
+            line-height: 1.3;
+            margin: 13px 0;
+        }
+        .hero-side-card p {
+            color: #d1deeb;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+        .hero-side-line {
+            width: 55px;
+            height: 4px;
+            border-radius: 5px;
+            background: var(--gold);
+            margin: 18px 0;
+        }
+
+        .trust-strip {
+            position: relative;
+            z-index: 3;
+            margin-top: -42px;
+        }
+        .trust-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 23px 28px;
+            box-shadow: 0 16px 45px rgba(11,35,61,.12);
+            border: 1px solid #edf1f6;
+        }
+        .trust-item { text-align: center; padding: 7px 12px; }
+        .trust-item strong {
+            display: block;
+            color: #123b65;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        .trust-item span { color: var(--muted); font-size: 11px; }
+
+        .section-space { padding: 95px 0; }
+        .section-label {
+            color: var(--electric);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .section-title {
+            color: #102b4c;
+            font-size: clamp(27px, 3vw, 39px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.25;
+            margin: 12px 0 16px;
+        }
+        .section-desc {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .about-image-wrap { position: relative; padding: 0 20px 20px 0; }
+        .about-image {
+            width: 100%;
+            height: 410px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(7,22,41,.13);
+        }
+        .about-image-wrap::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 55%;
+            height: 55%;
+            border: 5px solid #d9ebff;
+            border-radius: 18px;
+            z-index: -1;
+        }
+        .about-highlight {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+            margin-top: 23px;
+        }
+        .about-highlight-icon {
+            flex: 0 0 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            color: #0872d8;
+            background: #eaf4ff;
+            font-size: 18px;
+        }
+        .about-highlight strong {
+            display: block;
+            color: #173653;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+        .about-highlight small {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .program-section { background: #f3f7fc; }
+        .program-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #e5edf6;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 9px 28px rgba(7,22,41,.05);
+            transition: .3s ease;
+        }
+        .program-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 38px rgba(7,22,41,.12);
+        }
+        .program-card img {
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+        }
+        .program-card-body { padding: 24px; }
+        .program-number {
+            color: #168bff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+        .program-card h3 {
+            color: #102b4c;
+            font-size: 18px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        .program-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .strength-card {
+            height: 100%;
+            padding: 27px;
+            border: 1px solid #e5edf6;
+            border-radius: 15px;
+            background: white;
+            transition: .3s;
+        }
+        .strength-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px rgba(7,22,41,.09);
+        }
+        .strength-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #eaf4ff;
+            color: #0872d8;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+        .strength-card h3 {
+            color: #102b4c;
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .strength-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .campus-section { background: #f3f7fc; }
+        .campus-photo {
+            position: relative;
+            height: 255px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(7,22,41,.09);
+        }
+        .campus-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+        .campus-photo:hover img { transform: scale(1.07); }
+        .campus-photo::after {
+            content: "";
+            position: absolute;
+            inset: 35% 0 0;
+            background: linear-gradient(transparent, rgba(4,18,35,.88));
+        }
+        .campus-photo h3 {
+            position: absolute;
+            z-index: 2;
+            left: 20px;
+            bottom: 17px;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .admission-cta {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            padding: 58px 45px;
+            color: white;
+            background: linear-gradient(115deg, #071629, #123b65 72%, #15548c);
+        }
+        .admission-cta::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -70px;
+            top: -110px;
+        }
+        .admission-cta h2 {
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-size: clamp(25px, 3vw, 36px);
+            font-weight: 800;
+        }
+        .admission-cta p {
+            position: relative;
+            z-index: 1;
+            color: #d0e0f1;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+        .admission-cta a { position: relative; z-index: 2; }
+
+        .footer-modern {
+            background: #071629;
+            color: #c5d5e8;
+            padding: 55px 0 20px;
+        }
+        .footer-modern h4, .footer-modern h5 {
+            color: white;
+            font-weight: 800;
+        }
+        .footer-modern h4 { font-size: 16px; }
+        .footer-modern h5 { font-size: 13px; margin-bottom: 17px; }
+        .footer-modern p {
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        .footer-modern a {
+            color: #aebfd2 !important;
+            text-decoration: none;
+        }
+        .footer-modern a:hover { color: white !important; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 20px;
+            margin-top: 30px;
+            font-size: 11px;
+            color: #91a5ba;
+        }
+
+/* GLOBAL SEARCH */
+.global-search-section {
+    position: relative;
+    z-index: 10;
+    background-color: #071629;
+    background-image:
+        linear-gradient(rgba(7, 22, 41, .72), rgba(7, 22, 41, .78)),
+        url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=90');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    animation: searchBuildingSlide 18s infinite;
+    padding: 45px 0 55px;
+}
+
+@keyframes searchBuildingSlide {
+    0%, 30% {
+        background-image:
+            linear-gradient(rgba(7, 22, 41, .72), rgba(7, 22, 41, .78)),
+            url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=90');
+    }
+
+    33%, 63% {
+        background-image:
+            linear-gradient(rgba(7, 22, 41, .72), rgba(7, 22, 41, .78)),
+            url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2000&q=90');
+    }
+
+    66%, 96% {
+        background-image:
+            linear-gradient(rgba(7, 22, 41, .72), rgba(7, 22, 41, .78)),
+            url('https://images.unsplash.com/photo-1498243691581-b145c3f44713?auto=format&fit=crop&w=2000&q=90');
+    }
+}
+
+
+.global-search-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 15px 24px;
+    background: rgba(7, 22, 41, .82);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .13);
+    backdrop-filter: blur(10px);
+}
+
+.global-search-box .search-heading h2 {
+    color: #ffffff;
+}
+
+.global-search-box .search-heading p {
+    color: #d5e5f5;
+}
+
+.global-search-box .search-label {
+    color: #70c2ff;
+}
+
+
+
+.search-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.search-label {
+    color: #168bff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.search-heading h2 {
+    color: #102b4c;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.search-heading p {
+    color: #68788c;
+    font-size: 13px;
+    margin: 0;
+}
+
+.global-search-form {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 9px;
+    border: 2px solid #e5edf6;
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.global-search-form:focus-within {
+    border-color: #168bff;
+    box-shadow: 0 0 0 4px rgba(22,139,255,.10);
+}
+
+.search-icon {
+    color: #168bff;
+    font-size: 30px;
+    padding-left: 10px;
+}
+
+.global-search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    color: #14263d;
+    font-family: inherit;
+    font-size: 14px;
+    background: transparent;
+}
+
+.global-search-form input::placeholder {
+    color: #9aa9ba;
+}
+
+.global-search-form button {
+    border: none;
+    border-radius: 9px;
+    padding: 14px 22px;
+    background: linear-gradient(135deg, #168bff, #0868c5);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.global-search-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(22,139,255,.25);
+}
+
+.search-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 11px;
+}
+
+.search-suggestions span {
+    color: #68788c;
+    font-weight: 600;
+}
+
+.search-suggestions a {
+    color: #1766a9;
+    background: #edf6ff;
+    padding: 8px 13px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.search-suggestions a:hover {
+    color: white;
+    background: #168bff;
+}
+
+@media (max-width: 576px) {
+    .global-search-box {
+        padding: 25px 17px;
+    }
+
+    .search-heading h2 {
+        font-size: 22px;
+    }
+
+    .global-search-form {
+        flex-wrap: wrap;
+    }
+
+    .global-search-form input {
+        font-size: 12px;
+    }
+
+    .global-search-form button {
+        width: 100%;
+    }
+}
+
+        @media (max-width: 991px) {
+            .main-navbar .nav-link { padding: 10px 0 !important; }
+            .btn-nav { display: inline-block; margin: 8px 0; }
+            .hero-modern { text-align: center; }
+            .hero-description { margin-left: auto; margin-right: auto; }
+            .hero-content { padding: 75px 0 30px; }
+            .hero-side-card { margin: 10px auto 75px; text-align: left; }
+            .about-image-wrap { margin-bottom: 25px; }
+        }
+        @media (max-width: 576px) {
+            .hero-title { font-size: 38px; letter-spacing: -1.5px; }
+            .btn-hero-primary, .btn-hero-outline {
+                display: block;
+                margin: 10px 0;
+                text-align: center;
+            }
+            .trust-strip { margin-top: -25px; }
+            .trust-panel { padding: 15px; }
+            .trust-item { padding: 12px 5px; }
+            .section-space { padding: 70px 0; }
+            .about-image { height: 290px; }
+            .admission-cta { padding: 40px 24px; }
+            .campus-photo { height: 220px; }
+        }
+        /* =====================================
+   PERBAIKAN KONTRAS TEKS LATAR GLOBAL
+===================================== */
+
+/* Bagian halaman dengan latar global */
+.section-space:not(.program-section):not(.campus-section) {
+    background: rgba(7, 22, 41, 0.82);
+}
+
+/* Label bagian */
+.section-space:not(.program-section):not(.campus-section) .section-label {
+    color: #70c2ff;
+}
+
+/* Judul bagian */
+.section-space:not(.program-section):not(.campus-section) .section-title {
+    color: #ffffff;
+}
+
+/* Deskripsi bagian */
+.section-space:not(.program-section):not(.campus-section) .section-desc {
+    color: #d5e5f5;
+}
+
+/* Judul keunggulan sekolah */
+.about-highlight strong {
+    color: #ffffff;
+}
+
+/* Deskripsi keunggulan sekolah */
+.about-highlight small {
+    color: #d5e5f5;
+}
+
+/* Kartu keunggulan tetap mudah dibaca */
+.strength-card {
+    background: #ffffff;
+}
+
+.strength-card h3 {
+    color: #102b4c;
+}
+
+.strength-card p {
+    color: #68788c;
+}
+/* =====================================
+   MEMPERJELAS TEKS DI ATAS KARTU
+===================================== */
+
+/* Bagian Program Sekolah */
+.program-section .section-label,
+.campus-section .section-label {
+    color: #0872d8 !important;
+}
+
+.program-section .section-title,
+.campus-section .section-title {
+    color: #102b4c !important;
+}
+
+.program-section .section-desc,
+.campus-section .section-desc {
+    color: #52657b !important;
+}
+/* =====================================
+   DESAIN NAVBAR NAVY DAN EMAS
+===================================== */
+
+.main-navbar {
+    background: linear-gradient(
+        110deg,
+        #061a40,
+        #09285d,
+        #061a40
+    ) !important;
+    padding: 10px 0;
+    border-bottom: 4px solid #f5c451;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.20);
+}
+
+.brand-name {
+    display: inline-flex;
+    align-items: center;
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    line-height: 1.3;
+}
+
+.school-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-right: 12px;
+}
+
+.brand-name span {
+    color: #f5c451 !important;
+}
+
+.main-navbar .nav-link {
+    color: #ffffff !important;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 11px 13px !important;
+    transition: .25s;
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link.active {
+    color: #071629 !important;
+    background: #f5c451;
+    border-radius: 25px;
+}
+
+.btn-nav {
+    background: linear-gradient(135deg, #ffe18a, #f5c451) !important;
+    color: #071629 !important;
+    border-radius: 30px;
+    padding: 12px 20px !important;
+    font-weight: 800 !important;
+}
+
+.btn-nav:hover {
+    background: #ffffff !important;
+    color: #071629 !important;
+}
+
+/* =====================================
+   DESAIN HERO BERANDA
+===================================== */
+
+.hero-modern {
+    min-height: 560px;
+    background: #061a40;
+}
+
+.hero-modern::after {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(3, 16, 40, .92) 0%,
+            rgba(4, 25, 58, .78) 45%,
+            rgba(4, 25, 58, .25) 100%
+        ),
+        var(--hero-slide-image, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    padding: 85px 0 100px;
+}
+
+.hero-label {
+    color: #ffffff;
+    background: rgba(245,196,81,.12);
+    border: 1px solid rgba(245,196,81,.55);
+    border-radius: 5px;
+}
+
+.hero-title {
+    color: #ffffff;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+}
+
+.hero-title span {
+    color: #ffc943;
+}
+
+.hero-description {
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.btn-hero-primary {
+    background: linear-gradient(135deg, #ffe18a, #f5c451);
+    color: #071629;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+}
+
+.btn-hero-primary:hover {
+    background: #ffffff;
+    color: #071629;
+}
+
+.btn-hero-outline {
+    border-radius: 30px;
+    border: 1px solid #ffffff;
+}
+
+.hero-note {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Kartu samping tidak ditampilkan agar foto hero lebih luas */
+.hero-side-card {
+    display: none;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 991px) {
+    .school-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .brand-name {
+        font-size: 12px;
+    }
+
+    .navbar-search-form {
+        margin: 10px 0;
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .hero-modern {
+        min-height: 500px;
+    }
+
+    .hero-content {
+        padding: 75px 15px 90px;
+    }
+}
+
+@media (max-width: 576px) {
+    .school-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+    .brand-name {
+        font-size: 10px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-modern {
+        min-height: 480px;
+    }
+}
+/* =====================================
+   KARTU PROGRAM PENDIDIKAN
+===================================== */
+
+.program-section {
+    background: linear-gradient(180deg, #f8fbff, #eaf3fc) !important;
+    padding: 75px 0;
+}
+
+.program-section .section-label,
+.campus-section .section-label {
+    color: #0872d8 !important;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.program-section .section-title,
+.campus-section .section-title {
+    color: #061a40 !important;
+    font-size: clamp(26px, 3vw, 36px);
+    margin-top: 8px;
+}
+
+.program-card {
+    border-radius: 16px;
+    border: 1px solid #e1eaf5;
+    box-shadow: 0 8px 24px rgba(6,26,64,.09);
+    transition: all .35s ease;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(6,26,64,.16);
+}
+
+.program-card img {
+    height: 180px;
+    object-fit: cover;
+}
+
+.program-card-body {
+    padding: 20px;
+}
+
+.program-number {
+    color: #0872d8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.program-card h3 {
+    color: #061a40;
+    font-size: 17px;
+    margin: 9px 0;
+}
+
+.program-card p {
+    color: #617187;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   KARTU KEUNGGULAN SEKOLAH
+===================================== */
+
+.strength-card {
+    border-radius: 17px;
+    border: 1px solid #e1eaf5;
+    box-shadow: 0 8px 24px rgba(6,26,64,.08);
+    transition: .3s ease;
+}
+
+.strength-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 17px 35px rgba(6,26,64,.14);
+}
+
+.strength-icon {
+    background: #eaf3ff;
+    color: #0872d8;
+    border-radius: 14px;
+}
+
+/* =====================================
+   GALERI FASILITAS SEKOLAH
+===================================== */
+
+.campus-section {
+    background: linear-gradient(180deg, #f8fbff, #eaf3fc) !important;
+    padding: 75px 0;
+}
+
+.campus-photo {
+    height: 240px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(6,26,64,.12);
+}
+
+.campus-photo h3 {
+    font-size: 15px;
+    padding-right: 12px;
+}
+
+/* =====================================
+   TOMBOL DAN CTA PPDB
+===================================== */
+
+.admission-cta {
+    background: linear-gradient(
+        110deg,
+        #061a40,
+        #09285d,
+        #123b65
+    );
+    border: 2px solid #f5c451;
+    box-shadow: 0 12px 30px rgba(6,26,64,.18);
+}
+
+.admission-cta .btn-light {
+    background: linear-gradient(135deg, #ffe18a, #f5c451);
+    color: #061a40;
+    border: none;
+    border-radius: 30px;
+}
+
+.admission-cta .btn-light:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   FOOTER NAVY DAN EMAS
+===================================== */
+
+.footer-modern {
+    background: linear-gradient(
+        110deg,
+        #061a40,
+        #09285d,
+        #061a40
+    );
+    border-top: 4px solid #f5c451;
+}
+
+.footer-modern h4,
+.footer-modern h5 {
+    color: #f5c451;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(245,196,81,.3);
+    color: #d5e5f5;
+}
+
+/* RESPONSIVE KARTU */
+@media (max-width: 576px) {
+    .program-section,
+    .campus-section {
+        padding: 55px 0;
+    }
+
+    .program-card img {
+        height: 190px;
+    }
+
+    .campus-photo {
+        height: 220px;
+    }
+
+    .program-card-body {
+        padding: 17px;
+    }
+}
+/* =====================================
+   PENCARIAN NAVBAR - NAVY & GOLD
+===================================== */
+
+.navbar-search-form {
+    width: 200px;
+    height: 38px;
+    margin-left: 15px;
+    border: 1px solid rgba(245,196,81,.55);
+    border-radius: 25px;
+    background: rgba(255,255,255,.08);
+    transition: .3s ease;
+}
+
+.navbar-search-form:focus-within {
+    border-color: #f5c451;
+    box-shadow: 0 0 0 3px rgba(245,196,81,.15);
+    background: rgba(255,255,255,.13);
+}
+
+.navbar-search-form input {
+    padding: 7px 13px;
+    color: #ffffff;
+    font-size: 11px;
+}
+
+.navbar-search-form input::placeholder {
+    color: #d5e5f5;
+}
+
+.navbar-search-form button {
+    width: 42px;
+    height: 38px;
+    background: linear-gradient(135deg, #ffe18a, #f5c451);
+    color: #071629;
+    font-size: 19px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.navbar-search-form button:hover {
+    background: #ffffff;
+    color: #071629;
+}
+
+@media (max-width: 991px) {
+    .navbar-search-form {
+        width: 100%;
+        max-width: 260px;
+        margin: 12px 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-search-form {
+        max-width: 100%;
+    }
+}
+/* =====================================
+   PENYEMPURNAAN LATAR DAN KONTRAS
+===================================== */
+
+/* Bagian profil dan keunggulan */
+.section-space:not(.program-section):not(.campus-section) {
+    background: linear-gradient(
+        135deg,
+        rgba(6,26,64,.94),
+        rgba(9,40,93,.88)
+    );
+}
+
+/* Judul dan label bagian */
+.section-space:not(.program-section):not(.campus-section) .section-label {
+    color: #f5c451 !important;
+}
+
+.section-space:not(.program-section):not(.campus-section) .section-title {
+    color: #ffffff !important;
+}
+
+.section-space:not(.program-section):not(.campus-section) .section-desc {
+    color: #dce8f5 !important;
+}
+
+/* Foto profil */
+.about-image {
+    border: 4px solid rgba(245,196,81,.75);
+    box-shadow: 0 18px 40px rgba(0,0,0,.25);
+}
+
+/* Keunggulan profil */
+.about-highlight-icon {
+    background: rgba(245,196,81,.15);
+    color: #f5c451;
+    border: 1px solid rgba(245,196,81,.35);
+}
+
+.about-highlight strong {
+    color: #ffffff;
+}
+
+.about-highlight small {
+    color: #dce8f5;
+}
+
+/* Tombol profil */
+.section-space:not(.program-section):not(.campus-section) .btn-primary {
+    background: linear-gradient(135deg,#ffe18a,#f5c451);
+    color: #071629;
+    border: none;
+    border-radius: 30px;
+    font-weight: 800;
+}
+
+.section-space:not(.program-section):not(.campus-section) .btn-primary:hover {
+    background: #ffffff;
+    color: #071629;
+}
+
+/* Kartu keunggulan tetap putih */
+.strength-card {
+    background: #ffffff;
+    border: 1px solid #e4edf7;
+}
+
+.strength-card h3 {
+    color: #102b4c;
+}
+
+.strength-card p {
+    color: #68788c;
+}
+/* =====================================
+   TRUST STRIP - NAVY & GOLD
+===================================== */
+
+.trust-strip {
+    position: relative;
+    z-index: 5;
+    margin-top: -45px;
+}
+
+.trust-panel {
+    background: linear-gradient(135deg, #ffffff, #f5f8fc);
+    border: 2px solid #f5c451;
+    border-radius: 18px;
+    padding: 25px 20px;
+    box-shadow: 0 15px 40px rgba(6,26,64,.18);
+}
+
+.trust-item {
+    position: relative;
+    padding: 12px 10px;
+}
+
+.trust-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 15%;
+    height: 70%;
+    width: 1px;
+    background: #dce5ef;
+}
+
+.trust-item strong {
+    color: #061a40;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.trust-item span {
+    color: #68788c;
+    font-size: 11px;
+}
+
+@media (max-width: 576px) {
+    .trust-strip {
+        margin-top: -25px;
+    }
+
+    .trust-panel {
+        padding: 12px 8px;
+    }
+
+    .trust-item {
+        padding: 10px 5px;
+    }
+
+    .trust-item:not(:last-child)::after {
+        display: none;
+    }
+
+    .trust-item strong {
+        font-size: 12px;
+    }
+
+    .trust-item span {
+        font-size: 10px;
+    }
+}
+/* =====================================
+   FOOTER MODERN SMA PUSAKA ABADI
+===================================== */
+
+.footer-modern {
+    background: linear-gradient(
+        120deg,
+        #061a40,
+        #09285d,
+        #061a40
+    ) !important;
+    border-top: 4px solid #f5c451;
+    padding: 65px 0 22px;
+    color: #dce8f5;
+}
+
+.footer-modern h4 {
+    color: #f5c451;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.footer-modern h5 {
+    color: #f5c451;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.footer-modern p {
+    color: #d5e5f5;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer-modern a {
+    display: inline-block;
+    color: #d5e5f5 !important;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.footer-modern a:hover {
+    color: #f5c451 !important;
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(245,196,81,.35);
+    padding-top: 22px;
+    margin-top: 35px;
+    color: #b9cce0;
+    font-size: 11px;
+}
+
+@media (max-width: 576px) {
+    .footer-modern {
+        padding: 45px 0 20px;
+    }
+}
+
+/* =====================================
+   FOTO BACKGROUND KARTU DARI ADMIN
+===================================== */
+
+/* Kartu Akademik, Karakter, Kreativitas, Masa Depan */
+.trust-item.has-card-photo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 12px;
+    background-image:
+        linear-gradient(
+            rgba(6, 26, 64, .78),
+            rgba(6, 26, 64, .88)
+        ),
+        var(--card-photo);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 20px 12px;
+}
+
+.trust-item.has-card-photo strong,
+.trust-item.has-card-photo span {
+    position: relative;
+    z-index: 1;
+    color: #ffffff !important;
+}
+
+/* Kartu Keunggulan Sekolah */
+.strength-card.has-card-photo {
+    background-image:
+        linear-gradient(
+            rgba(6, 26, 64, .84),
+            rgba(6, 26, 64, .90)
+        ),
+        var(--card-photo);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(245,196,81,.65);
+}
+
+.strength-card.has-card-photo h3,
+.strength-card.has-card-photo p {
+    color: #ffffff !important;
+}
+
+.strength-card.has-card-photo .strength-icon {
+    background: rgba(245,196,81,.2);
+    color: #ffe18a;
+    border: 1px solid rgba(245,196,81,.5);
+}
+
+/* Tampilan HP */
+@media (max-width: 576px) {
+    .trust-item.has-card-photo {
+        min-height: 90px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .strength-card.has-card-photo {
+        background-position: center;
+    }
+}
+/* =====================================
+   BACKGROUND FOTO KARTU DARI ADMIN
+===================================== */
+
+/* PROGRAM PEMBELAJARAN */
+.program-card.has-card-photo {
+    background-image:
+        linear-gradient(
+            rgba(6,26,64,.45),
+            rgba(6,26,64,.85)
+        ),
+        var(--card-photo);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border: 2px solid #f5c451;
+}
+
+.program-card.has-card-photo img {
+    opacity: .55;
+}
+
+.program-card.has-card-photo .program-card-body {
+    background: transparent;
+}
+
+.program-card.has-card-photo .program-number,
+.program-card.has-card-photo h3,
+.program-card.has-card-photo p {
+    color: #ffffff !important;
+}
+
+/* KARTU KEUNGGULAN SEKOLAH */
+.strength-card.has-card-photo {
+    background-image:
+        linear-gradient(
+            rgba(6,26,64,.78),
+            rgba(6,26,64,.90)
+        ),
+        var(--card-photo);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border: 2px solid #f5c451;
+}
+
+.strength-card.has-card-photo h3,
+.strength-card.has-card-photo p {
+    color: #ffffff !important;
+}
+
+/* LINGKUNGAN BELAJAR */
+.campus-photo.has-card-photo {
+    background-image:
+        linear-gradient(
+            rgba(6,26,64,.30),
+            rgba(6,26,64,.70)
+        ),
+        var(--card-photo);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border: 2px solid #f5c451;
+}
+
+.campus-photo.has-card-photo img {
+    opacity: .55;
+}
+
+.campus-photo.has-card-photo::after {
+    background: linear-gradient(
+        transparent,
+        rgba(4,18,35,.88)
+    );
+}
+
+/* FOTO LAMA TETAP TERLIHAT */
+.program-card.has-card-photo img,
+.campus-photo.has-card-photo img {
+    transition: opacity .4s ease, transform .5s ease;
+}
+
+/* TAMPILAN HP */
+@media (max-width: 576px) {
+    .program-card.has-card-photo,
+    .strength-card.has-card-photo,
+    .campus-photo.has-card-photo {
+        background-position: center;
+    }
+}
+/* MENYAMAKAN UKURAN LOGO DI SEMUA HALAMAN */
+.main-navbar .school-logo {
+    width: 190px !important;
+    height: 60px !important;
+    max-width: none;
+    object-fit: contain;
+    margin-right: 12px;
+}
+    </style>
+    <%- include('../partials/global-background') %>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+    <div class="container">
+       <a class="navbar-brand brand-name" href="/">
+    <img src="/images/logo-sekolah.png"
+         alt="Logo SMA Pusaka Abadi Jakarta"
+         class="school-logo">
+</a>
+<form action="/pencarian" method="GET" class="navbar-search-form">
+    <input type="search" name="q" placeholder="Cari informasi..." required>
+    <button type="submit">⌕</button>
+</form>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#menu" aria-controls="menu" aria-expanded="false"
+            aria-label="Buka navigasi">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link active" href="/">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="/profil">Profil</a></li>
+                <li class="nav-item"><a class="nav-link" href="/akademik">Akademik</a></li>
+                <li class="nav-item"><a class="nav-link" href="/berita">Berita</a></li>
+                <li class="nav-item"><a class="nav-link" href="/galeri">Galeri Kegiatan</a></li>
+                <li class="nav-item"><a class="nav-link" href="/kontak">Kontak</a></li>
+                <li class="nav-item"><a class="nav-link btn-nav" href="/ppdb">Pendaftaran PPDB</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+<header class="hero-modern">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 hero-content">
+                <div class="hero-label"><%= konten.hero.label %></div>
+
+                <h1 class="hero-title">
+                    <%= konten.hero.title %>
+                    <span><%= konten.hero.highlight %></span><%= konten.hero.titleEnd %>
+                </h1>
+
+                <p class="hero-description">
+                    <%= konten.hero.description %>
+                </p>
+
+                <div>
+                    <a href="<%= konten.hero.button1Link %>" class="btn-hero-primary">
+                        <%= konten.hero.button1 %> <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="<%= konten.hero.button2Link %>" class="btn-hero-outline">
+                        <%= konten.hero.button2 %>
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <%= konten.hero.note %>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="hero-side-card">
+                    <div class="mini-top"><%= konten.hero.sideLabel %></div>
+                    <h3><%= konten.hero.sideTitle %></h3>
+                    <div class="hero-side-line"></div>
+                    <p><%= konten.hero.sideDescription %></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<div class="container trust-strip">
+    <div class="trust-panel">
+        <div class="row g-2">
+            
+<% konten.trust.forEach((item, index) => {
+    const key = [
+        'trust_akademik',
+        'trust_karakter',
+        'trust_kreativitas',
+        'trust_masa_depan'
+    ][index];
+
+    const bg = fotoKartu ? fotoKartu[key] : null;
+%>
+    <div class="col-6 col-lg-3 trust-item <%= bg ? 'has-card-photo' : '' %>"
+         <% if (bg) { %>
+         style="--card-photo: url('<%= bg %>');"
+         <% } %>>
+
+        <strong><%= item.title %></strong>
+        <span><%= item.description %></span>
+    </div>
+<% }) %>
+
+        </div>
+    </div>
+</div>
+
+<section class="section-space">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="about-image-wrap">
+                    <img class="about-image"
+                    src="<%= konten.about.image %>"
+                    alt="<%= konten.about.imageAlt %>">
+                </div>
+            </div>
+           <div class="col-lg-6">
+    <div class="section-label"><%= konten.about.label %></div>
+
+    <h2 class="section-title">
+        <%= konten.about.title %>
+    </h2>
+
+    <p class="section-desc">
+        <%= konten.about.description %>
+    </p>
+
+    <% konten.about.highlights.forEach(item => { %>
+        <div class="about-highlight">
+            <div class="about-highlight-icon"><%= item.icon %></div>
+            <div>
+                <strong><%= item.title %></strong>
+                <small><%= item.description %></small>
+            </div>
+        </div>
+    <% }) %>
+
+    <a href="<%= konten.about.buttonLink %>"
+       class="btn btn-primary mt-4 px-4 py-3 fw-semibold">
+        <%= konten.about.button %> →
+    </a>
+</div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space program-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">
+                <%= konten.programs.label %>
+            </div>
+
+            <h2 class="section-title">
+                <%= konten.programs.title %>
+            </h2>
+
+            <p class="section-desc mx-auto" style="max-width:650px;">
+                <%= konten.programs.description %>
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <% konten.programs.cards.forEach((item, index) => {
+    const bg = fotoKartu ? fotoKartu[`program_${index + 1}`] : null;
+%>
+    <div class="col-md-4">
+        <article class="program-card <%= bg ? 'has-card-photo' : '' %>"
+                 <% if (bg) { %>
+                 style="--card-photo: url('<%= bg %>');"
+                 <% } %>>
+
+            <img src="<%= item.image %>"
+                 alt="<%= item.imageAlt %>">
+
+            <div class="program-card-body">
+                <div class="program-number">
+                    <%= item.number %>
+                </div>
+
+                <h3><%= item.title %></h3>
+
+                <p><%= item.description %></p>
+            </div>
+        </article>
+    </div>
+<% }) %>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="<%= konten.programs.buttonLink %>"
+               class="btn btn-outline-primary px-4 py-3 fw-semibold">
+                <%= konten.programs.button %> →
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label"><%= konten.strengths.label %></div>
+
+            <h2 class="section-title">
+                <%= konten.strengths.title %>
+            </h2>
+
+            <p class="section-desc mx-auto" style="max-width:650px;">
+                <%= konten.strengths.description %>
+            </p>
+        </div>
+
+        <div class="row g-4">
+            
+<% konten.strengths.cards.forEach((item, index) => {
+    const bg = fotoKartu ? fotoKartu[`strength_${index + 1}`] : null;
+%>
+    <div class="col-md-4">
+        <div class="strength-card <%= bg ? 'has-card-photo' : '' %>"
+             <% if (bg) { %>
+             style="--card-photo: url('<%= bg %>');"
+             <% } %>>
+
+            <div class="strength-icon">
+                <%= item.icon %>
+            </div>
+
+            <h3><%= item.title %></h3>
+
+            <p><%= item.description %></p>
+        </div>
+    </div>
+<% }) %>
+        </div>
+    </div>
+</section>
+
+<section class="section-space campus-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">
+                <%= konten.campus.label %>
+            </div>
+
+            <h2 class="section-title">
+                <%= konten.campus.title %>
+            </h2>
+
+            <p class="section-desc mx-auto" style="max-width:650px;">
+                <%= konten.campus.description %>
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <% konten.campus.photos.forEach((item, index) => {
+    const bg = fotoKartu ? fotoKartu[`campus_${index + 1}`] : null;
+%>
+    <div class="col-md-6 col-lg-4">
+        <div class="campus-photo <%= bg ? 'has-card-photo' : '' %>"
+             <% if (bg) { %>
+             style="--card-photo: url('<%= bg %>');"
+             <% } %>>
+
+            <img src="<%= item.image %>"
+                 alt="<%= item.imageAlt %>">
+
+            <h3><%= item.title %></h3>
+        </div>
+    </div>
+<% }) %>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="<%= konten.campus.buttonLink %>"
+               class="btn btn-outline-primary px-4 py-3 fw-semibold">
+                <%= konten.campus.button %> →
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-5">
+    <div class="container">
+        <div class="admission-cta">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="section-label" style="color:#8fcaff;">
+                        <%= konten.admission.label %>
+                    </div>
+
+                    <h2 class="mt-3 mb-3">
+                        <%= konten.admission.title %>
+                    </h2>
+
+                    <p class="mb-lg-0">
+                        <%= konten.admission.description %>
+                    </p>
+                </div>
+
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    <a href="<%= konten.admission.buttonLink %>"
+                       class="btn btn-light px-4 py-3 fw-bold">
+                        <%= konten.admission.button %> →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<footer class="footer-modern">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h4><%= konten.footer.schoolName %></h4>
+
+                <p class="mt-3 mb-0">
+                    <%= konten.footer.description %>
+                </p>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <h5><%= konten.footer.menuTitle %></h5>
+
+                <% konten.footer.menuLinks.forEach(item => { %>
+                    <p>
+                        <a href="<%= item.link %>">
+                            <%= item.title %>
+                        </a>
+                    </p>
+                <% }) %>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <h5><%= konten.footer.infoTitle %></h5>
+
+                <% konten.footer.infoLinks.forEach(item => { %>
+                    <p>
+                        <a href="<%= item.link %>">
+                            <%= item.title %>
+                        </a>
+                    </p>
+                <% }) %>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            <%= konten.footer.copyright %>
+        </div>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/js/hero-slideshow.js"></script>
+
+
+</body>
+</html>

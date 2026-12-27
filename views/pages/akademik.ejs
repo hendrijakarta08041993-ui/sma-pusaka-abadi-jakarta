@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/modern.css">
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        color: #26364a;
+    }
+
+    /* HERO BACKGROUND SLIDESHOW ADMIN */
+
+.academic-hero {
+    min-height: 530px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+    isolation: isolate;
+    background: #071629;
+}
+
+.academic-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5,20,39,.94),
+            rgba(5,20,39,.68),
+            rgba(5,20,39,.25)
+        ),
+        var(--hero-slide-image, none);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+.academic-hero .container {
+    position: relative;
+    z-index: 2;
+}
+.academic-hero.slide-fade::before {
+    opacity: .25;
+}
+    
+/* KARTU AKADEMIK */
+.academic-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+    min-height: 440px;
+    background: #ffffff;
+    border: 1px solid #e1eaf4;
+    border-radius: 20px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(7,22,41,.06);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.academic-card:hover {
+    transform: translateY(-7px);
+    border-color: #55b5ff;
+    box-shadow: 0 18px 38px rgba(7,22,41,.14);
+}
+
+/* FOTO SLIDESHOW */
+.academic-slideshow {
+    position: relative;
+    flex: 0 0 215px;
+    width: 100%;
+    height: 215px;
+    overflow: hidden;
+}
+
+.academic-slideshow img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: academicSlide 12s infinite;
+    transition: transform .6s ease;
+}
+
+.academic-slideshow img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.academic-slideshow img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.academic-slideshow img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.academic-card:hover .academic-slideshow img {
+    transform: scale(1.04);
+}
+/* Foto pengganti dari administrator */
+.academic-slideshow img.single-upload-image {
+    animation: none;
+    opacity: 1;
+}
+/* ANIMASI FOTO */
+@keyframes academicSlide {
+    0%, 30% {
+        opacity: 1;
+    }
+    33%, 100% {
+        opacity: 0;
+    }
+}
+
+/* ISI KARTU */
+.academic-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px !important;
+    background: #ffffff;
+}
+
+.academic-card-body h4 {
+    min-height: 58px;
+    color: #102b4c;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.academic-card-body p {
+    flex: 1;
+    color: #526174;
+    line-height: 1.7;
+}
+
+.academic-explore {
+    display: block;
+    margin-top: auto;
+    padding-top: 15px;
+    color: #087bd4;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.academic-card:hover .academic-explore {
+    color: #102b50;
+}
+
+
+    .facility-card {
+        border-radius: 17px;
+        overflow: hidden;
+        position: relative;
+        height: 260px;
+        box-shadow: 0 10px 25px rgba(7,22,41,.10);
+        transition: .3s ease;
+    }
+
+    .facility-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .5s ease;
+    }
+
+    .facility-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .facility-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: end;
+        padding: 22px;
+        background: linear-gradient(transparent 25%, rgba(5,20,39,.88));
+    }
+
+    .facility-overlay h5 {
+        color: white;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .facility-overlay p {
+        color: #dce8f5;
+        font-size: 13px;
+        margin: 7px 0 0;
+    }
+
+    /* CTA AKADEMIK - KONTRAS TINGGI */
+
+.academic-cta {
+    background: linear-gradient(
+        135deg,
+        #020b18 0%,
+        #071629 55%,
+        #123b65 100%
+    ) !important;
+
+    border: 1px solid rgba(255, 215, 106, 0.35);
+    border-radius: 22px;
+    padding: 55px 35px;
+    color: #ffffff !important;
+}
+
+.academic-cta h2,
+.academic-cta h2.mt-3 {
+    color: #ffffff !important;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.4;
+    opacity: 1 !important;
+    text-shadow: 0 3px 12px #000000;
+}
+
+.academic-cta p {
+    color: #ffffff !important;
+    font-size: 17px;
+    font-weight: 500;
+    opacity: 1 !important;
+    text-shadow: 0 2px 8px #000000;
+}
+
+.academic-cta .academic-label {
+    color: #ffd76a !important;
+    font-weight: 800;
+}
+
+.academic-cta .academic-btn {
+    color: #ffffff !important;
+}
+    /* LATAR DAN TEKS PROGRAM PENDIDIKAN */
+
+#program {
+    background: linear-gradient(135deg, #071629, #123b65) !important;
+    padding-top: 75px;
+    padding-bottom: 75px;
+}
+
+#program .section-heading {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+#program .text-muted {
+    color: #e2efff !important;
+    opacity: 1 !important;
+}
+
+#program .academic-label {
+    color: #ffd76a !important;
+    font-weight: 800;
+}
+
+/* Kartu tetap berlatar putih */
+#program .academic-card {
+    background: #ffffff !important;
+}
+.academic-cta h2 {
+    color: #ffffff !important;
+    font-size: 32px;
+    font-weight: 800;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+    opacity: 1 !important;
+}
+
+.academic-cta p {
+    color: #ffffff !important;
+    font-weight: 500;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    opacity: 1 !important;
+}
+/* MEMBUAT JUDUL HERO AKADEMIK BERWARNA PUTIH */
+.academic-hero h1,
+.academic-hero .container h1 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 800 !important;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 1) !important;
+}
+/* =================================
+   PENYERAGAMAN DESAIN HALAMAN AKADEMIK
+================================= */
+
+.academic-hero {
+    color: #ffffff;
+}
+
+.academic-hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.academic-hero p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.academic-hero .hero-label {
+    color: #75bbff;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Judul setiap bagian */
+#program h2,
+section h2 {
+    color: #071629;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+/* Bagian dengan latar terang */
+#program,
+.academic-section {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+/* Kartu program dan fasilitas */
+.academic-card,
+.program-card,
+.facility-card {
+    border: 1px solid #e4ebf4;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(7, 22, 41, 0.07);
+    transition: all 0.3s ease;
+}
+
+.academic-card:hover,
+.program-card:hover,
+.facility-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(7, 22, 41, 0.12);
+}
+
+/* Judul kartu */
+.academic-card h3,
+.program-card h3,
+.facility-card h3 {
+    color: #071629;
+    font-weight: 800;
+}
+
+/* Deskripsi kartu */
+.academic-card p,
+.program-card p,
+.facility-card p {
+    color: #64748b;
+    line-height: 1.8;
+}
+
+/* Tampilan ponsel */
+@media (max-width: 991px) {
+    .academic-hero {
+        text-align: center;
+        padding-top: 85px;
+        padding-bottom: 85px;
+    }
+}
+
+@media (max-width: 576px) {
+    #program,
+    .academic-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    #program h2,
+    section h2 {
+        font-size: 28px;
+    }
+}
+/* Judul bagian Program Pendidikan */
+.section-modern {
+    padding: 85px 0;
+}
+
+.academic-label {
+    display: inline-block;
+    color: #168bff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.section-heading {
+    color: #071629;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-modern .text-muted {
+    color: #64748b !important;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+@media (max-width: 576px) {
+    .section-modern {
+        padding: 60px 0;
+    }
+
+    .section-heading {
+        font-size: 28px;
+    }
+}
+
+/* =====================================
+   FINAL STYLE - AKADEMIK SERAGAM DENGAN PROFIL
+===================================== */
+
+/* Latar Program Pendidikan */
+#program {
+    background: #f3f7fc !important;
+    padding: 85px 0;
+}
+
+/* Judul Program Pendidikan */
+#program .section-heading {
+    color: #071629 !important;
+    font-weight: 800;
+}
+
+#program .academic-label {
+    color: #168bff !important;
+}
+
+#program .text-muted {
+    color: #64748b !important;
+}
+
+/* Kartu program */
+#program .academic-card {
+    background: #ffffff !important;
+    border: 1px solid #e4ebf4;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(7, 22, 41, 0.07);
+}
+
+#program .academic-card-body {
+    padding: 25px !important;
+}
+
+#program .academic-card-body h4 {
+    color: #071629;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#program .academic-card-body p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Efek hover kartu */
+#program .academic-card:hover {
+    transform: translateY(-7px);
+    border-color: #168bff;
+    box-shadow: 0 15px 35px rgba(7, 22, 41, 0.13);
+}
+
+/* Bagian fasilitas */
+.section-modern.bg-modern {
+    background: #ffffff !important;
+}
+
+.facility-card {
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(7, 22, 41, 0.09);
+}
+
+/* Judul dan deskripsi fasilitas */
+.facility-overlay h5 {
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.facility-overlay p {
+    line-height: 1.7;
+}
+
+/* Hero akademik */
+.academic-hero .academic-label {
+    color: #75bbff !important;
+}
+
+/* Tampilan ponsel */
+@media (max-width: 576px) {
+    #program {
+        padding: 60px 0;
+    }
+
+    #program .academic-card-body {
+        padding: 22px !important;
+    }
+
+    .academic-cta {
+        padding: 40px 22px;
+    }
+
+    .academic-cta h2 {
+        font-size: 27px;
+    }
+}
+
+/* =================================
+   NAVBAR UTAMA SMA PUSAKA ABADI
+================================= */
+
+.main-navbar {
+    background: linear-gradient(
+        110deg,
+        #061a40,
+        #09285d,
+        #061a40
+    ) !important;
+    padding: 15px 0;
+    border-bottom: 4px solid #f5c451;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+    position: relative;
+    z-index: 1000;
+}
+
+.main-navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff !important;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.school-logo {
+    width: 190px;
+    height: 60px;
+    object-fit: contain;
+    margin-right: 12px;
+}
+
+.main-navbar .navbar-brand span span {
+    color: #f5c451;
+}
+
+.main-navbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 15px !important;
+    border-radius: 10px;
+    transition: .3s ease;
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link.active {
+    color: #071629 !important;
+    background: linear-gradient(135deg, #ffe17a, #f5b928);
+}
+
+.main-navbar .btn-primary {
+    background: linear-gradient(135deg, #ffe17a, #f5b928);
+    color: #071629 !important;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 23px;
+    font-weight: 800;
+    box-shadow: 0 5px 15px rgba(245, 196, 81, .2);
+}
+
+.main-navbar .btn-primary:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.main-navbar .navbar-toggler {
+    border-color: #f5c451;
+}
+
+.main-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(245, 196, 81, .25);
+}
+
+@media (max-width: 991px) {
+    .main-navbar .navbar-collapse {
+        padding-top: 18px;
+    }
+
+    .main-navbar .nav-link {
+        margin-bottom: 5px;
+    }
+
+    .main-navbar .navbar-nav {
+        align-items: stretch !important;
+    }
+
+    .main-navbar .navbar-brand {
+        font-size: 16px;
+    }
+
+    .main-navbar .school-logo {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* =================================
+   HERO AKADEMIK - IDENTITAS BERANDA
+================================= */
+
+.academic-hero {
+    min-height: 580px;
+    padding: 100px 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    background: #061a40;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Lapisan biru pada foto slideshow */
+.academic-hero::before {
+    background-image:
+        linear-gradient(
+            100deg,
+            rgba(3, 20, 57, .94) 0%,
+            rgba(5, 43, 105, .78) 55%,
+            rgba(3, 27, 75, .55) 100%
+        ),
+        var(--hero-slide-image, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Garis emas dekoratif */
+.academic-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 6%;
+    bottom: 65px;
+    width: 260px;
+    height: 5px;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f5c451,
+        #ffe28a,
+        transparent
+    );
+    transform: rotate(-4deg);
+}
+
+/* Isi hero */
+.academic-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.academic-hero .academic-label {
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.academic-hero h1 {
+    color: #ffc943 !important;
+    -webkit-text-fill-color: #ffc943 !important;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.2;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, .45);
+}
+
+.academic-hero p {
+    color: #ffffff !important;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.9;
+    max-width: 750px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+}
+
+/* Tombol hero */
+.academic-hero .academic-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #ffe17a, #f5b928);
+    color: #071629 !important;
+    border: 2px solid #f5c451;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.academic-hero .academic-btn:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Tampilan ponsel */
+@media (max-width: 576px) {
+    .academic-hero {
+        min-height: 480px;
+        padding: 75px 0;
+    }
+
+    .academic-hero h1 {
+        font-size: 35px;
+    }
+
+    .academic-hero p {
+        font-size: 15px;
+    }
+
+    .academic-hero::after {
+        width: 160px;
+        bottom: 35px;
+    }
+}
+
+/* =================================
+   CTA DAN FOOTER - NAVY GOLD
+================================= */
+
+/* Bagian ajakan pendaftaran */
+.academic-cta {
+    background: linear-gradient(
+        120deg,
+        #061a40,
+        #092e70,
+        #061a40
+    ) !important;
+    border: 1px solid rgba(245, 196, 81, .6);
+    border-radius: 24px;
+    padding: 60px 35px;
+    box-shadow: 0 15px 35px rgba(7, 22, 41, .15);
+}
+
+.academic-cta .academic-label {
+    color: #ffd76a !important;
+    letter-spacing: 2px;
+}
+
+.academic-cta h2 {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+.academic-cta p {
+    color: #e5efff !important;
+    line-height: 1.9;
+}
+
+.academic-cta .academic-btn {
+    background: linear-gradient(135deg, #ffe17a, #f5b928);
+    color: #071629 !important;
+    border: 2px solid #f5c451;
+    border-radius: 35px;
+    padding: 14px 30px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.academic-cta .academic-btn:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Footer */
+.footer-modern {
+    background: linear-gradient(
+        110deg,
+        #061a40,
+        #09285d,
+        #061a40
+    ) !important;
+    border-top: 4px solid #f5c451;
+    padding: 50px 0 30px;
+    color: #ffffff !important;
+}
+
+.footer-modern h5 {
+    color: #f5c451 !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.footer-modern p,
+.footer-modern small {
+    color: #e5efff !important;
+}
+
+.footer-modern hr {
+    border-color: rgba(245, 196, 81, .5) !important;
+    opacity: 1;
+}
+
+@media (max-width: 576px) {
+    .academic-cta {
+        padding: 40px 22px;
+    }
+
+    .academic-cta h2 {
+        font-size: 27px;
+    }
+
+    .footer-modern {
+        padding: 40px 15px 25px;
+    }
+}
+
+</style>
+<%- include('../partials/global-background') %>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+    <div class="container">
+      <a class="navbar-brand brand-name" href="/">
+    <img src="/images/logo-sekolah-baru.png"
+         alt="Logo SMA Pusaka Abadi Jakarta"
+         class="school-logo">
+</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="/profil">Profil</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/akademik">Akademik</a></li>
+            <li class="nav-item"><a class="nav-link" href="/berita">Berita</a></li>
+            <li class="nav-item"><a class="nav-link" href="/ppdb">PPDB</a></li>
+            <li class="nav-item"><a class="nav-link" href="/kontak">Kontak</a></li>
+            <li class="nav-item ms-lg-3">
+                <a class="btn btn-primary" href="/ppdb">Pendaftaran</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+</nav>
+
+
+<header class="academic-hero">
+    <div class="container">
+        <span class="academic-label"><%= konten.hero.label %></span>
+
+        <h1 class="mt-3 mb-4">
+            <%= konten.hero.title %>
+        </h1>
+
+        <p>
+            <%= konten.hero.description %>
+        </p>
+
+        <a href="#program" class="btn academic-btn mt-3">
+            Jelajahi Program
+        </a>
+    </div>
+</header>
+
+
+
+<section class="section-modern" id="program">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="academic-label">OUR ACADEMIC PROGRAM</span>
+            <h2 class="section-heading mt-2">Program Pendidikan</h2>
+            <p class="text-muted">
+                Mengembangkan potensi, kompetensi, dan karakter peserta didik.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- 1. Kurikulum dan Pembelajaran -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/akademik/kurikulum" class="academic-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_program_1) { %>
+                            <img src="<%= fotoKartu.academic_program_1 %>" alt="Kurikulum dan Pembelajaran" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Suasana pembelajaran di kelas">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" alt="Kegiatan pendidikan">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80" alt="Siswa sedang belajar">
+                        <% } %>
+                    </div>
+                    <div class="academic-card-body">
+                        <small class="academic-label"><%= konten.program[0].label %></small>
+                        <h4 class="mt-2"><%= konten.program[0].title %></h4>
+                        <p><%= konten.program[0].description %></p>
+                        <span class="academic-explore">Jelajahi Selengkapnya →</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 2. Program Unggulan -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/akademik/program-unggulan" class="academic-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_program_2) { %>
+                            <img src="<%= fotoKartu.academic_program_2 %>" alt="Program Unggulan" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80" alt="Kegiatan praktikum sains">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Pengembangan kreativitas">
+                            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80" alt="Kolaborasi peserta didik">
+                        <% } %>
+                    </div>
+                    <div class="academic-card-body">
+                        <small class="academic-label"><%= konten.program[1].label %></small>
+                        <h4 class="mt-2"><%= konten.program[1].title %></h4>
+                        <p><%= konten.program[1].description %></p>
+                        <span class="academic-explore">Jelajahi Selengkapnya →</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 3. Bimbingan Karier -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/akademik/bimbingan-karier" class="academic-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_program_3) { %>
+                            <img src="<%= fotoKartu.academic_program_3 %>" alt="Bimbingan Karier" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="Bimbingan karier peserta didik">
+                            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="Diskusi perencanaan karier">
+                            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80" alt="Persiapan melanjutkan pendidikan">
+                        <% } %>
+                    </div>
+                    <div class="academic-card-body">
+                        <small class="academic-label"><%= konten.program[2].label %></small>
+                        <h4 class="mt-2"><%= konten.program[2].title %></h4>
+                        <p><%= konten.program[2].description %></p>
+                        <span class="academic-explore">Jelajahi Selengkapnya →</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 4. Kalender Akademik -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/akademik/kalender-akademik" class="academic-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_program_4) { %>
+                            <img src="<%= fotoKartu.academic_program_4 %>" alt="Kalender Akademik" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80" alt="Kalender akademik">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80" alt="Perencanaan jadwal belajar">
+                            <img src="https://images.unsplash.com/photo-1506784693919-ef06d93c28a8?auto=format&fit=crop&w=900&q=80" alt="Agenda kegiatan sekolah">
+                        <% } %>
+                    </div>
+                    <div class="academic-card-body">
+                        <small class="academic-label"><%= konten.program[3].label %></small>
+                        <h4 class="mt-2"><%= konten.program[3].title %></h4>
+                        <p><%= konten.program[3].description %></p>
+                        <span class="academic-explore">Jelajahi Selengkapnya →</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 5. Pembelajaran Digital -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/akademik/pembelajaran-digital" class="academic-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_program_5) { %>
+                            <img src="<%= fotoKartu.academic_program_5 %>" alt="Pembelajaran Digital" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Pembelajaran menggunakan teknologi digital">
+                            <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?auto=format&fit=crop&w=900&q=80" alt="Siswa belajar menggunakan komputer">
+                            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80" alt="Kegiatan belajar modern">
+                        <% } %>
+                    </div>
+                    <div class="academic-card-body">
+                        <small class="academic-label"><%= konten.program[4].label %></small>
+                        <h4 class="mt-2"><%= konten.program[4].title %></h4>
+                        <p><%= konten.program[4].description %></p>
+                        <span class="academic-explore">Jelajahi Selengkapnya →</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 6. Penilaian -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/akademik/penilaian" class="academic-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_program_6) { %>
+                            <img src="<%= fotoKartu.academic_program_6 %>" alt="Penilaian" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80" alt="Kegiatan evaluasi pembelajaran">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Analisis hasil belajar">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Evaluasi pembelajaran digital">
+                        <% } %>
+                    </div>
+                    <div class="academic-card-body">
+                        <small class="academic-label"><%= konten.program[5].label %></small>
+                        <h4 class="mt-2"><%= konten.program[5].title %></h4>
+                        <p><%= konten.program[5].description %></p>
+                        <span class="academic-explore">Jelajahi Selengkapnya →</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 7. Prestasi -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/akademik/prestasi" class="academic-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_program_7) { %>
+                            <img src="<%= fotoKartu.academic_program_7 %>" alt="Prestasi Peserta Didik" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80" alt="Prestasi peserta didik">
+                            <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=900&q=80" alt="Penghargaan dan pencapaian siswa">
+                            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80" alt="Kolaborasi dan pengembangan potensi siswa">
+                        <% } %>
+                    </div>
+                    <div class="academic-card-body">
+                        <small class="academic-label"><%= konten.program[6].label %></small>
+                        <h4 class="mt-2"><%= konten.program[6].title %></h4>
+                        <p><%= konten.program[6].description %></p>
+                        <span class="academic-explore">Jelajahi Selengkapnya →</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 8. Kerja Sama -->
+            <div class="col-md-6 col-lg-3">
+                <a href="/akademik/kerja-sama" class="academic-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_program_8) { %>
+                            <img src="<%= fotoKartu.academic_program_8 %>" alt="Kerja Sama Pendidikan" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80" alt="Kerja sama pendidikan">
+                            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="Kolaborasi antar lembaga pendidikan">
+                            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80" alt="Kegiatan kolaborasi peserta didik">
+                        <% } %>
+                    </div>
+                    <div class="academic-card-body">
+                        <small class="academic-label"><%= konten.program[7].label %></small>
+                        <h4 class="mt-2"><%= konten.program[7].title %></h4>
+                        <p><%= konten.program[7].description %></p>
+                        <span class="academic-explore">Jelajahi Selengkapnya →</span>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-modern bg-modern">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="academic-label">LEARNING ENVIRONMENT</span>
+            <h2 class="section-heading mt-2">Fasilitas dan Lingkungan Belajar</h2>
+            <p class="text-muted">
+                Sarana pendukung untuk menciptakan pengalaman belajar yang nyaman dan bermakna.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- 1. Ruang Kelas -->
+            <div class="col-md-6 col-lg-4">
+                <div class="facility-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_facility_1) { %>
+                            <img src="<%= fotoKartu.academic_facility_1 %>" alt="Ruang Kelas" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Ruang kelas modern">
+                            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80" alt="Suasana pembelajaran di kelas">
+                            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="Kegiatan belajar peserta didik">
+                        <% } %>
+                    </div>
+                    <div class="facility-overlay">
+                        <div>
+                            <h5><%= konten.fasilitas[0].title %></h5>
+                            <p><%= konten.fasilitas[0].description %></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Perpustakaan -->
+            <div class="col-md-6 col-lg-4">
+                <div class="facility-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_facility_2) { %>
+                            <img src="<%= fotoKartu.academic_facility_2 %>" alt="Perpustakaan" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80" alt="Perpustakaan sekolah">
+                            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=80" alt="Ruang membaca">
+                            <img src="https://images.unsplash.com/photo-1507738978512-35798112892c?auto=format&fit=crop&w=900&q=80" alt="Koleksi buku perpustakaan">
+                        <% } %>
+                    </div>
+                    <div class="facility-overlay">
+                        <div>
+                            <h5><%= konten.fasilitas[1].title %></h5>
+                            <p><%= konten.fasilitas[1].description %></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Laboratorium -->
+            <div class="col-md-6 col-lg-4">
+                <div class="facility-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_facility_3) { %>
+                            <img src="<%= fotoKartu.academic_facility_3 %>" alt="Laboratorium" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=85" alt="Laboratorium sains">
+                            <img src="https://images.unsplash.com/photo-1581093458791-9d15482442f5?auto=format&fit=crop&w=900&q=80" alt="Kegiatan praktikum laboratorium">
+                            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=80" alt="Peralatan laboratorium">
+                        <% } %>
+                    </div>
+                    <div class="facility-overlay">
+                        <div>
+                            <h5><%= konten.fasilitas[2].title %></h5>
+                            <p><%= konten.fasilitas[2].description %></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Ruang Kegiatan Siswa -->
+            <div class="col-md-6 col-lg-6">
+                <div class="facility-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_facility_4) { %>
+                            <img src="<%= fotoKartu.academic_facility_4 %>" alt="Ruang Kegiatan Siswa" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=80" alt="Kegiatan siswa">
+                            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=80" alt="Kolaborasi dan organisasi siswa">
+                            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80" alt="Kegiatan pengembangan kreativitas siswa">
+                        <% } %>
+                    </div>
+                    <div class="facility-overlay">
+                        <div>
+                            <h5><%= konten.fasilitas[3].title %></h5>
+                            <p><%= konten.fasilitas[3].description %></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Area Olahraga -->
+            <div class="col-md-6 col-lg-6">
+                <div class="facility-card">
+                    <div class="academic-slideshow">
+                        <% if (fotoKartu && fotoKartu.academic_facility_5) { %>
+                            <img src="<%= fotoKartu.academic_facility_5 %>" alt="Area Olahraga" class="single-upload-image">
+                        <% } else { %>
+                            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=85" alt="Area olahraga sekolah">
+                            <img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=1000&q=80" alt="Kegiatan olahraga siswa">
+                            <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=1000&q=80" alt="Lapangan dan aktivitas olahraga">
+                        <% } %>
+                    </div>
+                    <div class="facility-overlay">
+                        <div>
+                            <h5><%= konten.fasilitas[4].title %></h5>
+                            <p><%= konten.fasilitas[4].description %></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<footer class="footer-modern text-center">     
+    <div class="container">         
+        <h5 class="fw-bold">SMA PUSAKA ABADI JAKARTA</h5>         
+        <p class="mb-0">Membangun Generasi Unggul untuk Masa Depan.</p>         
+        <hr class="border-secondary my-4">         
+        <small>© 2026 SMA Pusaka Abadi Jakarta. Hak Cipta Dilindungi.</small>     
+    </div> </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+
+</script>
+<script src="/js/hero-slideshow.js"></script>
+</body> 
+</html>

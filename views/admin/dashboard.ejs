@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #071629;
+            --navy-light: #102b50;
+            --blue: #168bff;
+            --gold: #f5c451;
+            --background: #f3f6fb;
+            --text: #243b53;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            font-family: Arial, sans-serif;
+            color: var(--text);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 265px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #071629, #102b50);
+            color: white;
+            padding: 20px 15px;
+            z-index: 1000;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: width .3s ease, transform .3s ease;
+            scrollbar-width: thin;
+            scrollbar-color: #365577 transparent;
+        }
+
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #365577;
+            border-radius: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 22px;
+            border-bottom: 1px solid rgba(255,255,255,.13);
+            margin-bottom: 20px;
+            min-width: 220px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #f5c451, #ffe6a0);
+            color: #071629;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .brand h6 {
+            font-size: 13px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        .brand small {
+            font-size: 11px;
+            color: #a9bfd5;
+        }
+
+        .menu-label {
+            color: #829ab1;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 13px 12px 7px;
+            white-space: nowrap;
+        }
+
+        .sidebar-link,
+        .submenu-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 13px;
+            margin-bottom: 5px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #dbeafe;
+            text-decoration: none;
+            font-size: 13px;
+            text-align: left;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .sidebar-link i,
+        .submenu-toggle i:first-child {
+            font-size: 17px;
+            width: 21px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-link:hover,
+        .submenu-toggle:hover {
+            background: rgba(255,255,255,.09);
+            color: white;
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(90deg, #174b7c, #12365d);
+            color: white;
+            border-left: 3px solid var(--gold);
+            font-weight: bold;
+        }
+
+        .submenu-toggle {
+            cursor: pointer;
+            justify-content: flex-start;
+        }
+
+        .submenu-toggle .arrow {
+            margin-left: auto;
+            font-size: 12px;
+            transition: transform .25s;
+        }
+
+        .submenu-toggle[aria-expanded="true"] .arrow {
+            transform: rotate(180deg);
+        }
+
+        .submenu {
+            padding: 3px 0 5px 17px;
+            margin: 0 0 5px 17px;
+            border-left: 1px solid rgba(255,255,255,.18);
+        }
+
+        .submenu .sidebar-link {
+            font-size: 12px;
+            padding: 10px 12px;
+            color: #b9cce0;
+        }
+
+        .submenu .sidebar-link i {
+            font-size: 14px;
+        }
+
+        .logout-link {
+            color: #ffb8b8 !important;
+            margin-top: 15px;
+        }
+
+        .logout-link:hover {
+            background: rgba(220,53,69,.16);
+            color: #fff !important;
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid rgba(255,255,255,.13);
+            margin-top: 20px;
+            padding-top: 12px;
+        }
+
+        /* SIDEBAR KECIL */
+        .sidebar.collapsed {
+            width: 78px;
+        }
+
+        .sidebar.collapsed .brand {
+            min-width: auto;
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .sidebar.collapsed .brand-text,
+        .sidebar.collapsed .menu-label,
+        .sidebar.collapsed .link-text,
+        .sidebar.collapsed .arrow {
+            display: none;
+        }
+
+        .sidebar.collapsed .sidebar-link,
+        .sidebar.collapsed .submenu-toggle {
+            justify-content: center;
+            padding: 13px 8px;
+        }
+
+        .sidebar.collapsed .sidebar-link i,
+        .sidebar.collapsed .submenu-toggle i:first-child {
+            font-size: 19px;
+        }
+
+        .sidebar.collapsed .submenu {
+            display: none !important;
+        }
+
+        /* KONTEN */
+        .main-content {
+            margin-left: 265px;
+            padding: 27px 32px;
+            transition: margin-left .3s ease;
+        }
+
+        .main-content.expanded {
+            margin-left: 78px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 16px 22px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 18px rgba(16,42,67,.05);
+            margin-bottom: 28px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar h5 {
+            margin: 0;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .sidebar-toggle {
+            width: 39px;
+            height: 39px;
+            border: none;
+            border-radius: 10px;
+            background: #edf4fc;
+            color: #123b65;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .sidebar-toggle:hover {
+            background: #dcecff;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .welcome h4 {
+            font-weight: bold;
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #829ab1;
+            font-size: 14px;
+        }
+
+        .main-content .row > div > a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .stat-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: 0 4px 18px rgba(16,42,67,.045);
+            height: 100%;
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 25px rgba(16,42,67,.1);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .icon-blue { background: #dbeafe; color: #2563eb; }
+        .icon-green { background: #dcfce7; color: #16a34a; }
+        .icon-orange { background: #ffedd5; color: #ea580c; }
+
+        .stat-card h2 {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--navy);
+            margin: 18px 0 5px;
+        }
+
+        .stat-card p {
+            color: #829ab1;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 5px 20px rgba(16,42,67,.055);
+            margin-top: 25px;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .system-info {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            border-radius: 9px;
+            padding: 17px;
+            color: #334e68;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #829ab1;
+            font-size: 12px;
+            padding: 25px 0 5px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 265px;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .sidebar.collapsed {
+                width: 265px;
+            }
+
+            .sidebar.collapsed .brand-text,
+            .sidebar.collapsed .menu-label,
+            .sidebar.collapsed .link-text,
+            .sidebar.collapsed .arrow {
+                display: block;
+            }
+
+            .sidebar.collapsed .sidebar-link,
+            .sidebar.collapsed .submenu-toggle {
+                justify-content: flex-start;
+            }
+
+            .main-content,
+            .main-content.expanded {
+                margin-left: 0;
+                padding: 17px;
+            }
+
+            .topbar {
+                padding: 13px;
+            }
+
+            .topbar h5 {
+                font-size: 14px;
+            }
+
+            .topbar small {
+                font-size: 11px;
+            }
+
+            .admin-profile {
+                gap: 7px;
+            }
+
+            .welcome h4 {
+                font-size: 20px;
+            }
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar-overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,.45);
+                z-index: 999;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <div class="brand-text">
+            <h6>SMA PUSAKA ABADI</h6>
+            <small>Administrator Panel</small>
+        </div>
+    </div>
+
+    <div class="menu-label">MENU UTAMA</div>
+
+    <a href="/admin/dashboard" class="sidebar-link active">
+        <i class="bi bi-grid-fill"></i>
+        <span class="link-text">Dashboard</span>
+    </a>
+
+    <div class="menu-label">MANAJEMEN WEBSITE</div>
+
+    <!-- KELOLA KONTEN -->
+    <button class="submenu-toggle" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menuKonten"
+            aria-expanded="true">
+        <i class="bi bi-window-stack"></i>
+        <span class="link-text">Kelola Konten</span>
+        <i class="bi bi-chevron-down arrow"></i>
+    </button>
+
+    <div class="collapse show submenu" id="menuKonten">
+        <a href="/admin/beranda" class="sidebar-link">
+            <i class="bi bi-house-door"></i>
+            <span class="link-text">Beranda</span>
+        </a>
+
+        <a href="/admin/profil" class="sidebar-link">
+            <i class="bi bi-building"></i>
+            <span class="link-text">Profil Sekolah</span>
+        </a>
+
+        <a href="/admin/akademik" class="sidebar-link">
+            <i class="bi bi-book-half"></i>
+            <span class="link-text">Akademik</span>
+        </a>
+
+        <a href="/admin/berita" class="sidebar-link">
+            <i class="bi bi-newspaper"></i>
+            <span class="link-text">Berita Sekolah</span>
+        </a>
+    </div>
+            <a href="/admin/berita" class="sidebar-link">
+            <i class="bi bi-newspaper"></i>
+            <span class="link-text">Berita Sekolah</span>
+        </a>
+
+        <a href="/admin/kontak-info" class="sidebar-link">
+            <i class="bi bi-telephone"></i>
+            <span class="link-text">Informasi Kontak</span>
+        </a>
+
+    <!-- MEDIA DAN TAMPILAN -->
+    <button class="submenu-toggle" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menuTampilan"
+            aria-expanded="true">
+        <i class="bi bi-images"></i>
+        <span class="link-text">Media & Tampilan</span>
+        <i class="bi bi-chevron-down arrow"></i>
+    </button>
+
+    <div class="collapse show submenu" id="menuTampilan">
+        <a href="/admin/pengaturan-tampilan" class="sidebar-link">
+            <i class="bi bi-palette"></i>
+            <span class="link-text">Pengaturan Tampilan</span>
+        </a>
+
+        <a href="/admin/foto-kartu" class="sidebar-link">
+            <i class="bi bi-card-image"></i>
+            <span class="link-text">Foto Kartu</span>
+        </a>
+    </div>
+
+    <!-- ADMINISTRASI -->
+    <button class="submenu-toggle" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menuAdministrasi"
+            aria-expanded="true">
+        <i class="bi bi-clipboard-data"></i>
+        <span class="link-text">Administrasi</span>
+        <i class="bi bi-chevron-down arrow"></i>
+    </button>
+
+    <div class="collapse show submenu" id="menuAdministrasi">
+        <a href="/admin/ppdb" class="sidebar-link">
+            <i class="bi bi-person-plus"></i>
+            <span class="link-text">Kelola PPDB</span>
+        </a>
+
+        <a href="/admin/pesan" class="sidebar-link">
+            <i class="bi bi-envelope"></i>
+            <span class="link-text">Pesan Pengunjung</span>
+        </a>
+    </div>
+
+    <div class="menu-label">AKSES WEBSITE</div>
+
+    <a href="/" target="_blank" class="sidebar-link">
+        <i class="bi bi-globe"></i>
+        <span class="link-text">Lihat Website</span>
+    </a>
+
+    <div class="sidebar-bottom">
+        <a href="/admin/logout" class="sidebar-link logout-link">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="link-text">Keluar / Logout</span>
+        </a>
+    </div>
+
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- KONTEN UTAMA -->
+<main class="main-content" id="mainContent">
+
+    <div class="topbar">
+        <div class="topbar-left">
+            <button class="sidebar-toggle" id="sidebarToggle" type="button">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div>
+                <h5>Dashboard Administrator</h5>
+                <small class="text-muted">Sistem Informasi Sekolah</small>
+            </div>
+        </div>
+
+        <div class="admin-profile">
+            <div class="text-end d-none d-sm-block">
+                <strong class="d-block" style="font-size:13px;">
+                    <%= admin.nama %>
+                </strong>
+                <small class="text-muted">Administrator</small>
+            </div>
+
+            <div class="admin-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAMBUTAN -->
+    <div class="welcome mb-4">
+        <h4>Selamat Datang, <%= admin.nama %>!</h4>
+        <p>Kelola informasi dan administrasi website SMA Pusaka Abadi Jakarta melalui halaman ini.</p>
+    </div>
+
+    <!-- STATISTIK -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <a href="/admin/ppdb">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Pendaftaran PPDB</p>
+                        <div class="stat-icon icon-green">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                    </div>
+                    <h2><%= totalPendaftar %></h2>
+                    <p>Total calon siswa terdaftar</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/admin/berita">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Berita Sekolah</p>
+                        <div class="stat-icon icon-blue">
+                            <i class="bi bi-newspaper"></i>
+                        </div>
+                    </div>
+                    <h2><%= totalBerita %></h2>
+                    <p>Informasi berita sekolah</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/admin/pesan">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <p>Pesan Pengunjung</p>
+                        <div class="stat-icon icon-orange">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </div>
+                    </div>
+                    <h2><%= totalPesan %></h2>
+                    <p>Jumlah pesan yang masuk</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- INFORMASI SISTEM -->
+    <div class="section-card">
+        <h5 class="section-title mb-3">
+            <i class="bi bi-info-circle me-2"></i>
+            Informasi Sistem
+        </h5>
+
+        <div class="system-info">
+            Selamat bekerja di panel administrator SMA Pusaka Abadi Jakarta.
+            Gunakan halaman ini untuk memantau pendaftaran peserta didik baru
+            dan mengelola informasi sekolah.
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 SMA Pusaka Abadi Jakarta. Administrator Panel.
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    sidebarToggle.addEventListener('click', function () {
+        if (window.innerWidth <= 768) {
+            sidebar.classList.toggle('mobile-open');
+            sidebarOverlay.classList.toggle('show');
+        } else {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        }
+    });
+
+    sidebarOverlay.addEventListener('click', function () {
+        sidebar.classList.remove('mobile-open');
+        sidebarOverlay.classList.remove('show');
+    });
+
+    // Tutup sidebar HP setelah memilih menu
+    document.querySelectorAll('.sidebar-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove('mobile-open');
+                sidebarOverlay.classList.remove('show');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

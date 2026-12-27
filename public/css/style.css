@@ -1,0 +1,160 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #333;
+}
+
+.navbar {
+    background-color: #102b50;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    color: #f4c542 !important;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 12px;
+}
+
+.nav-link:hover {
+    color: #f4c542 !important;
+}
+
+.hero {
+    background: linear-gradient(135deg, #102b50, #1d4778);
+    color: white;
+    padding: 110px 20px;
+}
+
+.school-name {
+    color: #f4c542;
+    font-weight: bold;
+    font-size: 100px;
+    margin: 15px 0;
+}
+
+.hero p {
+    font-size: 100px;
+}
+
+.btn-gold {
+    background-color: #f4c542;
+    color: #102b50;
+    font-weight: bold;
+    padding: 12px 28px;
+    border-radius: 5px;
+}
+
+.btn-gold:hover {
+    background-color: #dfae24;
+    color: #102b50;
+}
+
+.section-text {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.8;
+}
+
+.footer {
+    background-color: #102b50;
+    color: rgba(8, 2, 83, 0.918);
+    padding: 25px 10px;
+}
+.school-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-right: 9px;
+    vertical-align: middle;
+}
+.navbar-brand.brand-name {
+    font-size: 20px !important;
+    font-weight: 100;
+}
+
+.navbar-brand.brand-name span {
+    font-size: 20px !important;
+    font-weight: 100;
+}
+.ppdb-floating-banner {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 700px;
+    z-index: 9999;
+}
+
+.ppdb-floating-banner img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+@media (max-width: 576px) {
+    .ppdb-floating-banner {
+        width: 160px;
+        right: 10px;
+        bottom: 10px;
+    }
+}
+.ppdb-floating-banner {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 380px;
+    z-index: 9999;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.ppdb-floating-banner:active {
+    cursor: grabbing;
+}
+
+.ppdb-floating-banner img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    pointer-events: none;
+}
+.category-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.category-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.category-card {
+    cursor: pointer;
+}
+.school-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    margin-right: 9px;
+}
+
+.brand-name {
+    color: rgb(255, 255, 255) !important;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.brand-name span span {
+    color: #65bdff;
+}

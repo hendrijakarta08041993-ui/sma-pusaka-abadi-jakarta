@@ -1,0 +1,1202 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/modern.css">
+
+    <style>
+        /* HERO BERITA - SLIDESHOW ADMIN */
+
+.news-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 95px 0;
+    color: white;
+    background: #071629;
+}
+
+.news-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5,20,39,.92),
+            rgba(5,20,39,.72),
+            rgba(5,20,39,.40)
+        ),
+        var(--hero-slide-image, none);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.news-hero.slide-fade::before {
+    opacity: .25;
+}
+
+.news-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+        .news-hero h1 {
+            color: white;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 800;
+        }
+
+        .news-hero p {
+            color: #d5e7fa;
+            max-width: 650px;
+        }
+
+        .news-label {
+            color: #55b5ff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .news-card {
+            background: white;
+            border: 1px solid #e2eaf3;
+            border-radius: 18px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 12px 35px rgba(7,22,41,.07);
+            transition: .3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(7,22,41,.13);
+        }
+
+        .news-image {
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            background: linear-gradient(135deg, #dceeff, #a9d5ff);
+        }
+
+        .news-image.two {
+            background: linear-gradient(135deg, #e3e9ff, #b9c9ff);
+        }
+
+        .news-image.three {
+            background: linear-gradient(135deg, #d9f5f0, #a8e5dc);
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-category {
+            display: inline-block;
+            background: #eaf3ff;
+            color: #123b65;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .announcement-item {
+            padding: 22px;
+            border: 1px solid #e2eaf3;
+            border-radius: 14px;
+            background: white;
+            margin-bottom: 15px;
+        }
+
+        .announcement-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #eaf3ff;
+            color: #168bff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+ 
+/* SEARCH BAR MODERN */
+.news-search {
+    max-width: 720px;
+    margin: 0 auto 18px;
+    position: relative;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #dce8f5;
+    border-radius: 60px;
+    box-shadow: 0 12px 35px rgba(7,22,41,.10);
+    display: flex;
+    align-items: center;
+    transition: all .3s ease;
+}
+
+.news-search:focus-within {
+    border-color: #168bff;
+    box-shadow: 0 12px 35px rgba(22,139,255,.18);
+    transform: translateY(-2px);
+}
+
+.news-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 15px 20px;
+    font-size: 15px;
+    color: #123b65;
+}
+
+.news-search input::placeholder {
+    color: #91a2b6;
+}
+
+.news-search button {
+    position: static;
+    flex-shrink: 0;
+    width: auto;
+    height: 52px;
+    padding: 0 27px;
+    border: none;
+    border-radius: 45px;
+    background: linear-gradient(135deg, #071629, #123b65);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(7,22,41,.20);
+    transition: all .3s ease;
+}
+
+.news-search button i {
+    color: #f5c451;
+    margin-right: 7px;
+    font-size: 17px;
+}
+
+.news-search button:hover {
+    background: linear-gradient(135deg, #168bff, #123b65);
+    transform: scale(1.04);
+    box-shadow: 0 8px 20px rgba(22,139,255,.25);
+}
+
+#searchMessage {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 576px) {
+    .news-search {
+        padding: 6px;
+    }
+
+    .news-search input {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    .news-search button {
+        height: 45px;
+        padding: 0 16px;
+        font-size: 13px;
+    }
+}
+/* PENGATURAN JARAK HALAMAN BERITA */
+
+/* Jarak kotak pencarian dengan daftar berita */
+.news-search {
+    margin-bottom: 30px;
+}
+
+#searchMessage {
+    margin-bottom: 30px;
+}
+
+/* Jarak antar kartu berita */
+.news-list {
+    row-gap: 35px;
+}
+
+/* Tinggi dan tampilan kartu berita */
+.news-card {
+    min-height: 100%;
+}
+
+/* Jarak antar pengumuman */
+.announcement-item {
+    margin-bottom: 20px;
+}
+
+.announcement-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Jarak antarbagian halaman */
+#pengumuman {
+    margin-top: 45px;
+}
+
+@media (max-width: 768px) {
+    .news-list {
+        row-gap: 25px;
+    }
+
+    #pengumuman {
+        margin-top: 25px;
+    }
+}
+/* =================================
+   FUTURISTIC NEWS CARD DESIGN
+================================= */
+
+.news-list {
+    row-gap: 35px;
+}
+
+.news-list > div {
+    display: flex;
+}
+
+.news-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(22,139,255,.15);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f5f9ff
+    );
+    box-shadow:
+        0 12px 35px rgba(7,22,41,.07),
+        0 0 0 1px rgba(22,139,255,.03);
+    transition: all .4s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-10px);
+    border-color: #f5c451;
+    box-shadow:
+        0 22px 50px rgba(7,22,41,.14),
+        0 0 22px rgba(245,196,81,.20);
+}
+
+/* GARIS AKSEN EMAS */
+.news-card {
+    border-bottom: 4px solid #123b65;
+}
+
+.news-card:hover {
+    border-bottom-color: #f5c451;
+}
+
+/* FOTO BERITA */
+
+.news-image {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+    background: #071629;
+}
+
+.news-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.news-card:hover .news-image img {
+    transform: scale(1.09);
+}
+
+.news-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 55%,
+        rgba(7,22,41,.35)
+    );
+    pointer-events: none;
+}
+
+/* ISI KARTU */
+
+.news-content {
+    padding: 27px;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+}
+
+.news-content small {
+    color: #168bff !important;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.news-content h3 {
+    color: #071629;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-top: 13px;
+    margin-bottom: 13px;
+}
+
+.news-content p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+/* TOMBOL BACA SELENGKAPNYA */
+
+.news-content .btn {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 12px 23px;
+    border: 1px solid #f5c451;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #061a40, #123b65);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(7,22,41,.18);
+    transition: all .3s ease;
+}
+
+.news-content .btn:hover {
+    background: linear-gradient(135deg, #ffe17a, #f5b928);
+    color: #071629;
+    border-color: #f5c451;
+    transform: translateY(-3px);
+}
+
+.news-content .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(22,139,255,.35);
+    background: linear-gradient(
+        135deg,
+        #168bff,
+        #123b65
+    );
+}
+
+/* TAMPILAN MOBILE */
+
+@media (max-width: 576px) {
+    .news-list {
+        row-gap: 25px;
+    }
+
+    .news-image {
+        height: 220px;
+    }
+
+    .news-content {
+        padding: 22px;
+    }
+
+    .news-content h3 {
+        font-size: 19px;
+    }
+}
+/* =================================
+   PERBAIKAN KONTRAS TEKS BERITA
+================================= */
+
+/* Latar bagian konten */
+.section-modern {
+    background: linear-gradient(
+        180deg,
+        #f5f8fd 0%,
+        #eaf1fa 100%
+    );
+    color: #14263d;
+}
+
+/* Judul bagian */
+.section-modern h2,
+.section-modern h3,
+.section-modern h4,
+.section-modern h5 {
+    color: #123b65;
+    font-weight: 800;
+}
+
+/* Paragraf dan teks penjelasan */
+.section-modern p,
+.section-modern .text-muted {
+    color: #52647a !important;
+}
+
+/* Label informasi */
+.news-label {
+    color: #0878d1 !important;
+    font-weight: 800;
+}
+
+/* Tanggal berita */
+.news-content small {
+    color: #0878d1 !important;
+}
+
+/* Judul kartu berita */
+.news-content h3 {
+    color: #071629 !important;
+}
+
+/* Deskripsi kartu berita */
+.news-content p {
+    color: #52647a !important;
+}
+
+/* Judul pengumuman */
+.announcement-item h5 {
+    color: #123b65 !important;
+}
+
+/* Deskripsi pengumuman */
+.announcement-item p {
+    color: #52647a !important;
+}
+
+/* Pesan pencarian */
+#searchMessage {
+    color: #52647a !important;
+}
+
+/* Teks tombol pencarian */
+.news-search button {
+    color: #ffffff !important;
+}
+/* =================================
+   NAVBAR BERITA - NAVY GOLD
+================================= */
+
+.main-navbar {
+    background: linear-gradient(
+        90deg,
+        #071629,
+        #102f52
+    ) !important;
+
+    padding: 12px 0;
+    border-bottom: 2px solid #f5c451;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.school-logo {
+    width: 190px;
+    height: 60px;
+    object-fit: contain;
+    margin-right: 12px;
+}
+
+.main-navbar .navbar-brand {
+    color: #f5c451 !important;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+/* PENYEMPURNAAN HERO BERITA */
+.news-hero {
+    min-height: 340px;
+    padding: 75px 0;
+    display: flex;
+    align-items: center;
+    background-position: center center;
+}
+
+.news-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.news-hero h1 {
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 700px;
+    margin-bottom: 16px;
+}
+
+.news-hero p {
+    color: #f1f5f9;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+@media (max-width: 768px) {
+    .news-hero {
+        min-height: 300px;
+        padding: 60px 0;
+    }
+
+    .news-hero h1 {
+        font-size: 30px;
+    }
+
+    .news-hero p {
+        font-size: 14px;
+    }
+}
+/* PENYEMPURNAAN BAGIAN LATEST UPDATES */
+.news-section {
+    padding: 65px 0;
+    background: #f1f5fb;
+}
+
+.news-section .section-label {
+    color: #168bff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.news-section h2 {
+    color: #071629;
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.news-section p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .news-section {
+        padding: 45px 0;
+    }
+
+    .news-section h2 {
+        font-size: 26px;
+    }
+}
+
+/* =====================================
+   HERO BERITA - DESAIN AKADEMIK
+===================================== */
+
+.news-hero {
+    position: relative;
+    min-height: 430px;
+    padding: 90px 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #071629;
+}
+
+.news-hero::before {
+    background-image:
+        linear-gradient(
+            100deg,
+            rgba(7, 22, 41, .96),
+            rgba(18, 59, 101, .82),
+            rgba(7, 22, 41, .48)
+        ),
+        var(--hero-slide-image, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.news-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.news-hero .news-label {
+    display: inline-block;
+    color: #f5c451 !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.news-hero h1 {
+    color: #ffffff !important;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 750px;
+    margin-bottom: 22px;
+}
+
+.news-hero h1::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 4px;
+    margin-top: 22px;
+    border-radius: 5px;
+    background: #f5c451;
+}
+
+.news-hero p {
+    color: #e3edf8 !important;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 620px;
+}
+
+@media (max-width: 768px) {
+    .news-hero {
+        min-height: 340px;
+        padding: 65px 0;
+    }
+
+    .news-hero h1 {
+        font-size: 32px;
+    }
+
+    .news-hero p {
+        font-size: 14px;
+    }
+}
+/* HERO BERITA - NAVY GOLD */
+header.news-hero {
+    position: relative;
+    min-height: 430px;
+    padding: 90px 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #071629;
+}
+
+header.news-hero::before {
+    background-image:
+        linear-gradient(
+            100deg,
+            rgba(6, 26, 64, .94),
+            rgba(9, 40, 93, .78),
+            rgba(7, 22, 41, .45)
+        ),
+        var(--hero-slide-image, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+header.news-hero .news-label {
+    color: #f5c451 !important;
+}
+
+header.news-hero h1 {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+header.news-hero p {
+    color: #f1f5f9 !important;
+}
+
+@media (max-width: 768px) {
+    header.news-hero {
+        min-height: 340px;
+        padding: 65px 0;
+    }
+}
+/* =================================
+   NAVBAR UTAMA SMA PUSAKA ABADI
+   DISESUAIKAN DENGAN AKADEMIK
+================================= */
+
+.main-navbar {
+    background: linear-gradient(
+        110deg,
+        #061a40,
+        #09285d,
+        #061a40
+    ) !important;
+    padding: 15px 0;
+    border-bottom: 4px solid #f5c451;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+    position: relative;
+    z-index: 1000;
+}
+
+.main-navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff !important;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.main-navbar .school-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.main-navbar .navbar-brand span span {
+    color: #f5c451;
+}
+
+.main-navbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 15px !important;
+    border-radius: 10px;
+    transition: .3s ease;
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link.active {
+    color: #071629 !important;
+    background: linear-gradient(135deg, #ffe17a, #f5b928);
+}
+
+.main-navbar .btn-primary {
+    background: linear-gradient(135deg, #ffe17a, #f5b928);
+    color: #071629 !important;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 23px;
+    font-weight: 800;
+    box-shadow: 0 5px 15px rgba(245, 196, 81, .2);
+}
+
+.main-navbar .btn-primary:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.main-navbar .navbar-toggler {
+    border-color: #f5c451;
+}
+
+.main-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(245, 196, 81, .25);
+}
+
+@media (max-width: 991px) {
+    .main-navbar .navbar-collapse {
+        padding-top: 18px;
+    }
+
+    .main-navbar .nav-link {
+        margin-bottom: 5px;
+    }
+
+    .main-navbar .navbar-nav {
+        align-items: stretch !important;
+    }
+
+    .main-navbar .navbar-brand {
+        font-size: 16px;
+    }
+
+    .main-navbar .school-logo {
+        width: 52px;
+        height: 52px;
+    }
+}
+/* PENGUMUMAN SEKOLAH - NAVY GOLD */
+
+#pengumuman {
+    background: linear-gradient(135deg, #edf3fa, #f8faff);
+    padding: 75px 0;
+}
+
+#pengumuman .announcement-item {
+    background: #ffffff;
+    border: 1px solid #dce6f2;
+    border-left: 5px solid #f5c451;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 28px rgba(7,22,41,.07);
+    transition: all .3s ease;
+}
+
+#pengumuman .announcement-item:hover {
+    transform: translateY(-5px);
+    border-left-color: #123b65;
+    box-shadow: 0 16px 35px rgba(7,22,41,.12);
+}
+
+#pengumuman .announcement-icon {
+    background: #061a40;
+    color: #f5c451;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+}
+
+#pengumuman .announcement-item h5 {
+    color: #061a40 !important;
+    font-weight: 800;
+}
+/* STAY CONNECTED - NAVY GOLD */
+
+.section-modern:last-of-type {
+    background: linear-gradient(
+        120deg,
+        #061a40,
+        #123b65,
+        #071629
+    );
+    padding: 75px 20px;
+    color: #ffffff;
+}
+
+.section-modern:last-of-type .news-label {
+    color: #f5c451 !important;
+}
+
+.section-modern:last-of-type h2 {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+.section-modern:last-of-type p {
+    color: #dce8f5 !important;
+}
+
+.section-modern:last-of-type .btn {
+    background: linear-gradient(135deg, #ffe17a, #f5b928);
+    color: #071629;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 27px;
+    font-weight: 800;
+    transition: .3s ease;
+}
+
+.section-modern:last-of-type .btn:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+/* FOOTER BERITA - NAVY GOLD */
+
+.footer-modern {
+    background: linear-gradient(
+        110deg,
+        #061a40,
+        #071629
+    ) !important;
+    color: #ffffff;
+    padding: 45px 20px 30px;
+    border-top: 4px solid #f5c451;
+}
+
+.footer-modern h5 {
+    color: #f5c451;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.footer-modern p {
+    color: #dce8f5;
+}
+
+.footer-modern hr {
+    border-color: rgba(245,196,81,.4) !important;
+    opacity: 1;
+}
+
+.footer-modern small {
+    color: #b8c9dc;
+}
+/* MENYAMAKAN UKURAN LOGO DI SEMUA HALAMAN */
+.main-navbar .school-logo {
+    width: 190px !important;
+    height: 60px !important;
+    max-width: none;
+    object-fit: contain;
+    margin-right: 12px;
+}
+</style>
+<%- include('../partials/global-background') %>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+    <div class="container">
+        
+<a class="navbar-brand brand-name" href="/">
+    <img src="/images/logo-sekolah.png"
+         alt="Logo SMA Pusaka Abadi Jakarta"
+         class="school-logo">
+</a>
+
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="/profil">Profil</a></li>
+                <li class="nav-item"><a class="nav-link" href="/akademik">Akademik</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/berita">Berita</a></li>
+                <li class="nav-item"><a class="nav-link" href="/ppdb">PPDB</a></li>
+                <li class="nav-item"><a class="nav-link" href="/kontak">Kontak</a></li>
+                <li class="nav-item ms-lg-3">
+                    <a class="btn btn-primary" href="/ppdb">Pendaftaran</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="news-hero">
+    <div class="container">
+        <span class="news-label">SCHOOL NEWS & INFORMATION</span>
+        <h1 class="mt-3 mb-4">Informasi dan Inspirasi<br>dari Sekolah Kami.</h1>
+        <p>
+            Ikuti perkembangan, kegiatan, prestasi, dan berbagai
+            informasi terbaru SMA Pusaka Abadi Jakarta.
+        </p>
+    </div>
+</header>
+
+<section class="section-modern">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="news-label">LATEST UPDATES</span>
+            <h2 class="mt-2">Berita Sekolah</h2>
+            <p class="text-muted">
+                Cerita, aktivitas, dan pencapaian dari lingkungan sekolah.
+            </p>
+        </div>
+
+        <!-- KOTAK PENCARIAN BERITA -->
+        <div class="news-search">
+            <input
+                type="text"
+                id="newsSearch"
+                placeholder="Cari berita, prestasi, atau kegiatan sekolah..."
+                autocomplete="off"
+            >
+
+            <button type="button" aria-label="Cari berita">
+                <i class="bi bi-search"></i> Cari Berita </button>
+        </div>
+
+        <div id="searchMessage"></div>
+
+        <div class="row g-4 news-list">
+
+    <% if (berita && berita.length > 0) { %>
+
+        <% berita.forEach(item => { %>
+
+            <div class="col-md-4">
+                <article class="news-card">
+
+                    <div class="news-image">
+                        <img
+                            src="/images/<%= item.gambar %>"
+                            alt="<%= item.judul %>"
+                            style="width: 100%; height: 100%; object-fit: cover;"
+                        >
+                    </div>
+
+                    <div class="news-content">
+
+                        <small class="text-muted">
+                            <%= new Date(item.tanggal_publikasi).toLocaleDateString('id-ID', {
+                                day: 'numeric',
+                                month: 'long',
+                                year: 'numeric'
+                            }) %>
+                        </small>
+
+                        <h3 class="mt-2">
+                            <%= item.judul %>
+                        </h3>
+
+                        <p>
+                            <%= (item.isi || '').length > 140
+                                ? (item.isi || '').substring(0, 140) + '...'
+                                : (item.isi || '') %>
+                        </p>
+
+                        <a href="/berita/<%= item.slug %>" class="btn btn-primary">
+                            Baca Selengkapnya
+                        </a>
+
+                    </div>
+
+                </article>
+            </div>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <div class="col-12 text-center">
+            <p class="text-muted">
+                Belum ada berita terbaru yang dipublikasikan.
+            </p>
+        </div>
+
+    <% } %>
+
+</div>
+
+</div>
+</section>
+
+<section class="section-modern bg-modern" id="pengumuman">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+                <span class="news-label">IMPORTANT INFORMATION</span>
+                <h2 class="mt-2">Pengumuman Sekolah</h2>
+                <p class="text-muted">
+                    Informasi penting dan pemberitahuan resmi
+                    untuk peserta didik serta orang tua.
+                </p>
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="announcement-item">
+                    <div class="d-flex gap-3">
+                        <div class="announcement-icon">📢</div>
+                        <div>
+                            <h5>Informasi Akademik</h5>
+                            <p class="text-muted mb-0">
+                                Informasi akademik sekolah akan ditampilkan
+                                pada bagian ini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="announcement-item">
+                    <div class="d-flex gap-3">
+                        <div class="announcement-icon">📅</div>
+                        <div>
+                            <h5>Informasi Kegiatan</h5>
+                            <p class="text-muted mb-0">
+                                Pengumuman kegiatan sekolah akan ditampilkan
+                                pada bagian ini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-modern">
+    <div class="container">
+        <div class="text-center">
+            <span class="news-label">STAY CONNECTED</span>
+            <h2 class="mt-2">Jangan Lewatkan Informasi Terbaru</h2>
+            <p class="text-muted">
+                Kunjungi halaman ini secara berkala untuk mendapatkan
+                informasi terbaru dari sekolah.
+            </p>
+            <a href="/kontak" class="btn btn-primary mt-3">Hubungi Sekolah</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-modern text-center">
+    <div class="container">
+        <h5 class="fw-bold">SMA PUSAKA ABADI JAKARTA</h5>
+        <p class="mb-0">Membangun Generasi Unggul untuk Masa Depan.</p>
+        <hr class="border-secondary my-4">
+        <small>© 2026 SMA Pusaka Abadi Jakarta. Hak Cipta Dilindungi.</small>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/hero-slideshow.js"></script>
+</body>
+
+<script>
+    // FITUR PENCARIAN BERITA
+    const newsSearch = document.getElementById('newsSearch');
+    const newsCards = document.querySelectorAll('.news-card');
+    const searchMessage = document.getElementById('searchMessage');
+
+    newsSearch.addEventListener('input', function () {
+        const keyword = this.value.toLowerCase().trim();
+        let totalFound = 0;
+
+        newsCards.forEach(function (card) {
+            const content = card.innerText.toLowerCase();
+
+            if (content.includes(keyword)) {
+                card.parentElement.style.display = '';
+                totalFound++;
+            } else {
+                card.parentElement.style.display = 'none';
+            }
+        });
+
+        if (keyword === '') {
+            searchMessage.textContent = '';
+        } else if (totalFound > 0) {
+            searchMessage.textContent =
+                'Ditemukan ' + totalFound + ' berita yang sesuai.';
+        } else {
+            searchMessage.textContent =
+                'Maaf, berita yang Anda cari tidak ditemukan.';
+        }
+    });
+</script>
+
+</html>

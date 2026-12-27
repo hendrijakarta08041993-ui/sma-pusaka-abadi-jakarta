@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galeri Kegiatan - SMA Pusaka Abadi Jakarta</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #071629;
+            --dark-navy: #061426;
+            --blue: #123b65;
+            --electric: #168bff;
+            --gold: #f5c451;
+            --light: #f3f7fc;
+            --text: #26364a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* =========================
+           NAVBAR - SAMA DENGAN BERANDA
+        ========================= */
+
+        .main-navbar {
+            background: linear-gradient(
+                110deg,
+                #061a40,
+                #09285d,
+                #061a40
+            ) !important;
+            padding: 10px 0;
+            border-bottom: 4px solid #f5c451;
+            border-radius: 0 0 18px 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.20);
+        }
+
+        .brand-name {
+            display: inline-flex;
+            align-items: center;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            line-height: 1.3;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .school-logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-name span {
+            color: #f5c451 !important;
+        }
+
+        .main-navbar .nav-link {
+            color: #ffffff !important;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 11px 13px !important;
+            margin: 0;
+            border-radius: 25px;
+            transition: .25s;
+        }
+
+        .main-navbar .nav-link:hover,
+        .main-navbar .nav-link.active {
+            color: #071629 !important;
+            background: #f5c451;
+        }
+
+        .btn-nav {
+            background: linear-gradient(
+                135deg,
+                #ffe18a,
+                #f5c451
+            ) !important;
+            color: #071629 !important;
+            border-radius: 30px;
+            padding: 12px 20px !important;
+            font-weight: 800 !important;
+            margin-left: 8px;
+        }
+
+        .btn-nav:hover {
+            background: #ffffff !important;
+            color: #071629 !important;
+        }
+
+        .navbar-toggler {
+            border: 1px solid #f5c451;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(245,196,81,.2);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        /* =========================
+           HERO GALERI
+        ========================= */
+
+        .hero-gallery {
+            position: relative;
+            min-height: 430px;
+            display: flex;
+            align-items: center;
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(6,20,38,.91),
+                    rgba(18,59,101,.82)
+                ),
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85')
+                center/cover no-repeat;
+            overflow: hidden;
+        }
+
+        .hero-gallery .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 9px 18px;
+            border: 1px solid rgba(245,196,81,.65);
+            border-radius: 30px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .hero-gallery h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-gallery h1 span {
+            color: var(--gold);
+        }
+
+        .hero-gallery p {
+            max-width: 760px;
+            margin: auto;
+            color: rgba(255,255,255,.88);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           SECTION GALERI
+        ========================= */
+
+        .gallery-section {
+            padding: 85px 0;
+            background: linear-gradient(
+                180deg,
+                #f5f8fd 0%,
+                #eaf1fa 100%
+            );
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading .small-title {
+            color: #b18422;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+        .section-line {
+            width: 70px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 10px;
+            margin: 18px auto;
+        }
+
+        .section-heading p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 680px;
+            margin: auto;
+        }
+
+        /* =========================
+           KARTU KATEGORI
+        ========================= */
+
+        .category-link {
+            display: block;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category-card {
+            position: relative;
+            height: 100%;
+            background: white;
+            border: 1px solid #dce6f2;
+            border-bottom: 4px solid var(--blue);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(7,22,41,.07);
+            transition: all .35s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-9px);
+            border-color: var(--gold);
+            border-bottom-color: var(--gold);
+            box-shadow:
+                0 20px 40px rgba(7,22,41,.15),
+                0 0 18px rgba(245,196,81,.13);
+        }
+
+        .category-image {
+            height: 235px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .55s ease;
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.08);
+        }
+
+        .category-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                transparent 55%,
+                rgba(7,22,41,.25)
+            );
+            pointer-events: none;
+        }
+
+        .category-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 2;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(0,0,0,.2);
+        }
+
+        .category-content {
+            padding: 24px 22px 25px;
+        }
+
+        .category-content h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .category-content p {
+            font-size: 13px;
+            line-height: 1.85;
+            color: #718096;
+            margin-bottom: 18px;
+        }
+
+        .category-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #a77a17;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .category-card:hover .category-more {
+            color: var(--blue);
+            gap: 13px;
+        }
+
+        /* =========================
+           BANNER PENUTUP
+        ========================= */
+
+        .gallery-banner {
+            padding: 65px 20px;
+            text-align: center;
+            color: white;
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(22,139,255,.2),
+                    transparent 35%
+                ),
+                linear-gradient(120deg, #061426, #123b65);
+            border-top: 3px solid var(--gold);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .gallery-banner h2 {
+            font-size: clamp(25px, 4vw, 35px);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .gallery-banner h2 span {
+            color: var(--gold);
+        }
+
+        .gallery-banner p {
+            max-width: 680px;
+            margin: auto;
+            color: rgba(255,255,255,.8);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            background: linear-gradient(110deg, #061426, #071629);
+            color: #dce8f5;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 12px;
+            border-top: 3px solid var(--gold);
+            letter-spacing: .3px;
+        }
+
+        .footer strong {
+            color: var(--gold);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 991px) {
+            .main-navbar .school-logo {
+    width: 190px !important;
+    height: 60px !important;
+    max-width: none;
+    object-fit: contain;
+    margin-right: 12px;
+}
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .main-navbar .navbar-nav {
+                padding-top: 15px;
+                align-items: stretch !important;
+            }
+
+            .main-navbar .nav-link {
+                padding: 10px 12px !important;
+                margin: 3px 0;
+            }
+
+            .btn-nav {
+                display: inline-block;
+                margin: 8px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-gallery {
+                min-height: 360px;
+                padding: 80px 18px;
+            }
+
+            .hero-gallery h1 {
+                font-size: 32px;
+            }
+
+            .hero-gallery p {
+                font-size: 14px;
+            }
+
+            .gallery-section {
+                padding: 60px 0;
+            }
+
+            .category-image {
+                height: 215px;
+            }
+
+            .section-heading {
+                margin-bottom: 35px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-navbar .school-logo {
+                width: 43px;
+                height: 43px;
+            }
+
+            .brand-name {
+                font-size: 10px;
+            }
+
+            .hero-gallery {
+                min-height: 340px;
+            }
+
+            .hero-gallery h1 {
+                font-size: 29px;
+            }
+
+            .hero-gallery p {
+                font-size: 13px;
+            }
+
+            .gallery-section {
+                padding: 50px 0;
+            }
+
+            .category-image {
+                height: 205px;
+            }
+
+            .category-content {
+                padding: 21px;
+            }
+
+            .category-content h3 {
+                font-size: 17px;
+            }
+
+            .gallery-banner {
+                padding: 50px 18px;
+            }
+        }
+        /* MENYAMAKAN UKURAN LOGO DI SEMUA HALAMAN */
+.main-navbar .school-logo {
+    width: 190px !important;
+    height: 60px !important;
+    max-width: none;
+    object-fit: contain;
+    margin-right: 12px;
+}
+    </style>
+
+    <%- include('../partials/global-background') %>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand brand-name" href="/">
+    <img src="/images/logo-sekolah.png"
+         alt="Logo SMA Pusaka Abadi Jakarta"
+         class="school-logo">
+</a>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Buka navigasi">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Beranda</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/profil">Profil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/akademik">Akademik</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/berita">Berita</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/galeri">Galeri Kegiatan</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/kontak">Kontak</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link btn-nav" href="/ppdb">
+                        Pendaftaran PPDB
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero-gallery">
+    <div class="container">
+
+        <div class="hero-label">
+            DOKUMENTASI KEGIATAN SEKOLAH
+        </div>
+
+        <h1>
+            Galeri Kegiatan <span>Sekolah</span>
+        </h1>
+
+        <p>
+            Dokumentasi aktivitas, kreativitas, dan pengalaman belajar
+            keluarga besar SMA Pusaka Abadi Jakarta. Setiap kegiatan
+            menjadi bagian dari perjalanan membentuk generasi unggul,
+            berkarakter, dan berprestasi.
+        </p>
+
+    </div>
+</header>
+
+<!-- =========================
+     GALERI KATEGORI
+========================= -->
+
+<section class="gallery-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="small-title">Jelajahi Aktivitas Sekolah</div>
+
+            <h2>Galeri Kegiatan SMA Pusaka Abadi</h2>
+
+            <div class="section-line"></div>
+
+            <p>
+                Temukan berbagai kegiatan menarik yang menjadi wadah
+                bagi peserta didik untuk belajar, berkarya,
+                mengembangkan potensi, dan membangun pengalaman berharga.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- EKSTRAKURIKULER -->
+            <div class="col-md-6 col-lg-4">
+                <a href="/galeri/ekstrakurikuler" class="category-link">
+                    <div class="category-card">
+
+                        <div class="category-image">
+                            <img
+                                src="<%= fotoKartu.galeri_ekstrakurikuler || 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80' %>"
+                                alt="Kegiatan Ekstrakurikuler"
+                                loading="lazy">
+
+                            <div class="category-number">01</div>
+                        </div>
+
+                        <div class="category-content">
+                            <h3>Ekstrakurikuler</h3>
+
+                            <p>
+                                Kegiatan pengembangan minat, bakat,
+                                kreativitas, dan prestasi peserta didik.
+                            </p>
+
+                            <span class="category-more">
+                                Lihat Kegiatan
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+
+            <!-- PRAKTIK PEMBELAJARAN -->
+            <div class="col-md-6 col-lg-4">
+                <a href="/galeri/praktik-pembelajaran" class="category-link">
+                    <div class="category-card">
+
+                        <div class="category-image">
+                            <img
+                                src="<%= fotoKartu.galeri_praktik_pembelajaran || 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80' %>"
+                                alt="Praktik Pembelajaran"
+                                loading="lazy">
+
+                            <div class="category-number">02</div>
+                        </div>
+
+                        <div class="category-content">
+                            <h3>Praktik Pembelajaran</h3>
+
+                            <p>
+                                Dokumentasi eksperimen, praktik
+                                laboratorium, dan pembelajaran aktif.
+                            </p>
+
+                            <span class="category-more">
+                                Lihat Kegiatan
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+
+            <!-- EDUFAIR -->
+            <div class="col-md-6 col-lg-4">
+                <a href="/galeri/edufair" class="category-link">
+                    <div class="category-card">
+
+                        <div class="category-image">
+                            <img
+                                src="<%= fotoKartu.galeri_edufair || 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80' %>"
+                                alt="Edufair"
+                                loading="lazy">
+
+                            <div class="category-number">03</div>
+                        </div>
+
+                        <div class="category-content">
+                            <h3>Edufair</h3>
+
+                            <p>
+                                Kegiatan pengenalan perguruan tinggi
+                                dan informasi pendidikan lanjutan.
+                            </p>
+
+                            <span class="category-more">
+                                Lihat Kegiatan
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+
+            <!-- KEAGAMAAN -->
+            <div class="col-md-6 col-lg-4">
+                <a href="/galeri/keagamaan" class="category-link">
+                    <div class="category-card">
+
+                        <div class="category-image">
+                            <img
+                                src="<%= fotoKartu.galeri_keagamaan || 'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=900&q=80' %>"
+                                alt="Kegiatan Keagamaan"
+                                loading="lazy">
+
+                            <div class="category-number">04</div>
+                        </div>
+
+                        <div class="category-content">
+                            <h3>Keagamaan</h3>
+
+                            <p>
+                                Kegiatan pembinaan spiritual, peringatan
+                                hari besar, dan pembentukan akhlak.
+                            </p>
+
+                            <span class="category-more">
+                                Lihat Kegiatan
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+
+            <!-- SOSIAL -->
+            <div class="col-md-6 col-lg-4">
+                <a href="/galeri/sosial" class="category-link">
+                    <div class="category-card">
+
+                        <div class="category-image">
+                            <img
+                                src="<%= fotoKartu.galeri_sosial || 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80' %>"
+                                alt="Kegiatan Sosial"
+                                loading="lazy">
+
+                            <div class="category-number">05</div>
+                        </div>
+
+                        <div class="category-content">
+                            <h3>Sosial</h3>
+
+                            <p>
+                                Dokumentasi kepedulian, bakti sosial,
+                                dan kegiatan kemasyarakatan.
+                            </p>
+
+                            <span class="category-more">
+                                Lihat Kegiatan
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+
+            <!-- KEMITRAAN -->
+            <div class="col-md-6 col-lg-4">
+                <a href="/galeri/kemitraan-universitas" class="category-link">
+                    <div class="category-card">
+
+                        <div class="category-image">
+                            <img
+                                src="<%= fotoKartu.galeri_kemitraan_universitas || 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80' %>"
+                                alt="Kemitraan dan Kunjungan Universitas"
+                                loading="lazy">
+
+                            <div class="category-number">06</div>
+                        </div>
+
+                        <div class="category-content">
+                            <h3>Kemitraan dan Kunjungan Universitas</h3>
+
+                            <p>
+                                Dokumentasi kerja sama sekolah dengan
+                                perguruan tinggi, kunjungan kampus,
+                                seminar, dan program pengembangan pendidikan.
+                            </p>
+
+                            <span class="category-more">
+                                Lihat Kegiatan
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================
+     BANNER PENUTUP
+========================= -->
+
+<section class="gallery-banner">
+    <div class="container">
+
+        <h2>
+            Setiap Kegiatan, <span>Pengalaman Berharga</span>
+        </h2>
+
+        <div class="section-line"></div>
+
+        <p>
+            Terus berkarya, belajar, dan berkembang bersama.
+            SMA Pusaka Abadi Jakarta berkomitmen memberikan ruang
+            bagi setiap peserta didik untuk menemukan potensi
+            terbaik dalam dirinya.
+        </p>
+
+    </div>
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+    &copy; 2026 <strong>SMA Pusaka Abadi Jakarta</strong>.
+    Hak Cipta Dilindungi.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

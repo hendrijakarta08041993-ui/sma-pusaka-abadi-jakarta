@@ -1,0 +1,19 @@
+
+<link rel="stylesheet" href="/css/global-background.css">
+
+<div
+    id="global-background-settings"
+    data-color="<%= pengaturanTampilan.warna_latar %>"
+    data-image="<%= pengaturanTampilan.foto_latar ? '/images/' + pengaturanTampilan.foto_latar : '' %>"
+    hidden>
+
+    <% (backgroundSlides || []).forEach(slide => { %>
+        <span
+            class="background-slide"
+            data-image="/images/<%= slide.foto %>">
+        </span>
+    <% }) %>
+
+</div>
+
+<script src="/js/global-background.js" defer></script>

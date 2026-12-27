@@ -1,0 +1,197 @@
+
+/* ======================================
+   SMA PUSAKA ABADI JAKARTA
+   MODERN FUTURISTIC DESIGN SYSTEM
+====================================== */
+
+:root {
+    --navy: #071629;
+    --navy-light: #102a43;
+    --blue: #123b65;
+    --electric: #168bff;
+    --ice: #eaf3ff;
+    --white: #ffffff;
+    --text: #26374a;
+    --muted: #718096;
+    --border: #e2eaf3;
+    --surface: #f5f8fc;
+
+    --shadow:
+        0 12px 35px rgba(7, 22, 41, 0.08);
+
+    --radius: 16px;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* LINK */
+a {
+    color: var(--electric);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: var(--blue);
+}
+
+/* HEADING */
+h1, h2, h3, h4, h5 {
+    color: var(--navy);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+}
+
+/* BUTTON */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 11px 22px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--electric);
+    border-color: var(--electric);
+}
+
+.btn-primary:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    transform: translateY(-2px);
+}
+
+/* CARD */
+.card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(7, 22, 41, 0.12);
+}
+
+/* IMAGE */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.img-modern {
+    width: 100%;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+/* FORM */
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--electric);
+    box-shadow: 0 0 0 3px rgba(22, 139, 255, 0.12);
+}
+
+/* SECTION */
+.section-modern {
+    padding: 85px 0;
+}
+
+.section-dark {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.section-dark h1,
+.section-dark h2,
+.section-dark h3,
+.section-dark p {
+    color: var(--white);
+}
+
+/* LABEL */
+.text-electric {
+    color: var(--electric);
+}
+
+.bg-modern {
+    background: var(--surface);
+}
+
+/* BADGE */
+.badge-modern {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: var(--ice);
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* FOOTER - NAVY ELEGANT */
+.footer-modern,
+footer.footer-modern {
+    background: linear-gradient(
+        135deg,
+        #071629 0%,
+        #071629 60%,
+        #102a43 100%
+    ) !important;
+
+    color: #d5e2f0 !important;
+    padding: 65px 0 25px;
+    border-top: 3px solid #123b65;
+}
+
+.footer-modern h4,
+.footer-modern h5 {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+.footer-modern p {
+    color: #c5d5e8 !important;
+}
+
+.footer-modern a {
+    color: #c5d5e8 !important;
+    text-decoration: none;
+}
+
+.footer-modern a:hover {
+    color: #65bdff !important;
+}
+
+.footer-modern .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: #9db4cc !important;
+    padding-top: 22px;
+    margin-top: 35px;
+}
